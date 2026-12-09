@@ -1,0 +1,62 @@
+# Secrets / local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+frontend/playwright/.cache/
+
+# Runtime state, logs, generated data
+.run/
+*.log
+logs/
+tmp/
+data/
+generated/
+
+# Database dumps / backups
+*.sql
+*.sql.gz
+*.dump
+*.bak
+backups/
+
+# Model files / large AI artefacts
+*.gguf
+*.safetensors
+*.bin
+*.onnx
+models/
+
+# Confidential reference documents and raw data (keep outside the repo)
+*.pdf
+*.docx
+*.xlsx
+*.zip
+*.tar.zst
+EthicLens-References/
+references/
+benchmarks/raw/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

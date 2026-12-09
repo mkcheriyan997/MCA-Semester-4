@@ -1,0 +1,30 @@
+## containers
+/labops-postgres id=7cc7044e50477edceee3c6e90b2caa8f1ccf2ec56aa0b826fff854f5fb0a736a started=2026-12-09T03:40:41.655823649Z restarts=0 health=healthy image=sha256:64b99032e218b66b1d1a6334995056e1aa57f50a0c522cc856e72dff0e4b0d63
+/labops-redis id=d495dd777f7b57fee65ca6db5f47b2b0ed4ce96569c50b9af97e371b39ffca66 started=2026-12-09T03:40:41.813056207Z restarts=0 health=healthy image=sha256:b6b6e3dc0c0952737748e55d5d885272840c7e42ba41ab1d5489f693419882f5
+## networks
+33a46c0aaf1f none
+3987e39e855c bridge
+40c32f24d82e app_default
+8619ff42f99f host
+## volumes
+0884c798798a6a5b1962ffab243680a31464b6bcfae03e90c42e4c1649552c99
+4a11aceadd90ef121a02fc281a105bab62ddb188cd11c74fb09afa6a82b82005
+app_labops_postgres_data
+## http
+http://127.0.0.1/ 000
+https://127.0.0.1/ 000
+http://127.0.0.1:5000/ 302
+http://127.0.0.1:6080/ 426
+## pg/redis
+labops-postgres pg_isready=ok
+PONG
+## nginx (Host-header probes)
+http labops-server.local 301
+https labops-server.local 302
+## systemd
+nginx active Wed 2026-12-09 09:10:03 IST
+labops-web active Wed 2026-12-09 10:27:16 IST
+labops-worker active Wed 2026-12-09 09:10:41 IST
+labops-beat active Wed 2026-12-09 09:10:41 IST
+labops-screen-gateway active Wed 2026-12-09 09:10:41 IST
+ollama active Wed 2026-12-09 09:10:40 IST

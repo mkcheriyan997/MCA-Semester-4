@@ -1,0 +1,15 @@
+{
+  "profile": "qwen3-8b-local",
+  "status": "provisional",
+  "provider": "ollama",
+  "model": "qwen3:8b",
+  "quantization": "Q4_K_M",
+  "endpoint_scope": "127.0.0.1 only",
+  "num_ctx": 4096,
+  "parallel_requests": 1,
+  "think_default": false,
+  "notes": [
+    "F0 short speed tests only (user-reported, not independently verified, not an accuracy evaluation).",
+    "Embedding model, 14B comparison, long-context and assessment-quality evaluation remain pending."
+  ]
+}

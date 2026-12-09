@@ -1,0 +1,35 @@
+# EthicLens — shared agent instructions (Claude Code + Codex)
+
+EthicLens: research ethics evaluation and institutional governance platform. Modular monolith:
+React/TS/Vite/Tailwind frontend, FastAPI/Pydantic/SQLAlchemy/Alembic backend, PostgreSQL+pgvector,
+Ollama via a provider-independent AI interface, Mailpit for dev mail.
+
+## Before you start (every session, either tool)
+1. `git status` and `git log --oneline -5`. Never reset, discard or overwrite work because another tool did it.
+2. Read `docs/internal/PROJECT_STATE.md` and `docs/internal/HANDOVER.md`; test evidence in `docs/internal/TEST_STATUS.md`.
+3. Only one assistant works in this repo at a time.
+
+## Commands
+- Setup (project-local, no sudo): `scripts/setup.sh`
+- Start / status / stop: `scripts/start.sh` · `scripts/status.sh` · `scripts/stop.sh` (`--down` removes containers; volume always kept)
+- Tests: `scripts/test.sh unit|integration|frontend|e2e|all` (integration/e2e need the running stack)
+- LabOps read-only check: `scripts/labops_check.sh > <file outside repo>`
+- New migration: `cd backend && .venv/bin/alembic revision -m "..."`
+
+## Ports (all 127.0.0.1)
+frontend 5173 · backend 8000 · postgres 55432 · mailpit SMTP 1025 / UI 8025 · backend container (optional) 8001 · Ollama 11434 (host service, not ours)
+
+## Hard rules
+- **LabOps is off-limits**: never modify/restart/remove its services, containers (labops-*), networks (app_default), volumes, DB, nginx, or ports 80/443/5000/6080/5433/6380. No global Docker cleanup (`prune`, `down -v` on other projects).
+- Ollama stays on 127.0.0.1; do not change its config, stop it to test failures, or download models. Simulate AI failure with mocks / an adapter on an unused port.
+- Synthetic data only. No real patient records or confidential proposals. Never log prompts, secrets or document content.
+- Zero spend: no paid APIs, no AWS resources, no remote push without explicit user authorisation.
+- References live in `~/EthicLens-References` (read-only, outside Git). Read only what a task needs. Do not invent requirement IDs, remap S0–S3 allocations, or activate rules without qualified review.
+- AI is advisory; no autonomous approval; no claims of regulatory compliance or production readiness.
+- Scope: work only on the current checkpoint (F0–F9 sequence in `docs/internal/CHECKPOINTS.md`). Do not start the next checkpoint without user instruction.
+
+## Conventions
+- Backend: `backend/app/{core,api,ai,modules,engines,workers}`; app code depends on `app.ai.AIProvider`, never on a provider directly. Readiness: DB down ⇒ 503 not_ready; AI down ⇒ 200 degraded (manual workflow stays available).
+- Pin dependencies (backend `requirements*.txt` + `requirements.lock`; frontend exact versions + `package-lock.json`; images by tag+digest).
+- Ruff for Python, ESLint + `tsc` for TS. Tests must pass before commit; record results in `docs/internal/TEST_STATUS.md`.
+- At meaningful boundaries update `docs/internal/` records (state, handover, checkpoints, decisions, tests). Review `git status` and the staged diff before committing; keep .env, logs, data, models and references out of Git.

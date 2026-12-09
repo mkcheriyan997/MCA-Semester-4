@@ -1,0 +1,51 @@
+# Versions — 2026-12-09T12:31:02+05:30
+## host
+Python 3.10.12
+v22.23.2
+10.9.8
+Docker version 29.1.3, build 29.1.3-0ubuntu3~22.04.2
+Docker Compose version 2.40.3+ds1-0ubuntu1~22.04.1
+ollama version is 0.40.21
+## images
+pgvector/pgvector@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+axllent/mailpit@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d
+python@sha256:5be5aaecb962a41567bc8041f1e9e3432cb085b037fe057f9a562630b2e4b370
+## backend top-level
+requirements.txt:fastapi==0.162.5
+requirements.txt:uvicorn[standard]==0.54.0
+requirements.txt:pydantic==2.14.4
+requirements.txt:pydantic-settings==2.15.0
+requirements.txt:SQLAlchemy==2.0.59
+requirements.txt:alembic==1.20.1
+requirements.txt:psycopg[binary]==3.3.10
+requirements.txt:httpx==0.29.0
+requirements-dev.txt:pytest==9.2.0
+requirements-dev.txt:pytest-cov==7.1.0
+requirements-dev.txt:ruff==0.17.6
+requirements-dev.txt:pytest-asyncio==1.5.0
+## frontend
++-- @eslint/js@10.0.1
++-- @playwright/test@1.65.2
++-- @tailwindcss/vite@4.3.5
++-- @testing-library/jest-dom@8.0.0
++-- @testing-library/react@16.3.3
++-- @types/node@26.6.11
++-- @types/react-dom@19.3.0
++-- @types/react@19.3.3
++-- @vitejs/plugin-react@6.3.1
++-- eslint-plugin-react-hooks@7.1.1
++-- eslint@10.16.0
++-- globals@17.15.0
++-- jsdom@31.0.1
++-- react-dom@19.3.1
++-- react@19.3.1
++-- tailwindcss@4.3.5
++-- typescript-eslint@8.75.0
++-- typescript@6.0.3
++-- vite@8.4.2
+`-- vitest@5.1.2
+
+## playwright browser
+chromium-1255
+chromium_headless_shell-1255
+ffmpeg-1013

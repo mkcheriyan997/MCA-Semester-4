@@ -1,0 +1,87 @@
+# EthicLens development services. Project-scoped: never touches LabOps containers,
+# networks or volumes. All host ports bind to 127.0.0.1 only.
+# Images pinned by tag + immutable digest (recorded 2026-12-09).
+name: ethiclens
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg17-bookworm@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    container_name: ethiclens-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${ETHICLENS_DB_NAME:-ethiclens}
+      POSTGRES_USER: ${ETHICLENS_DB_USER:-ethiclens}
+      POSTGRES_PASSWORD: ${ETHICLENS_DB_PASSWORD:?set ETHICLENS_DB_PASSWORD in .env (scripts/setup.sh creates it)}
+    ports:
+      - "127.0.0.1:${ETHICLENS_DB_PORT:-55432}:5432"
+    volumes:
+      - ethiclens_pgdata:/var/lib/postgresql/data
+    networks: [ethiclens_net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    labels:
+      org.ethiclens.project: "ethiclens"
+
+  mailpit:
+    image: axllent/mailpit:v1.34.1@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d
+    container_name: ethiclens-mailpit
+    restart: unless-stopped
+    environment:
+      MP_MAX_MESSAGES: "500"
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+    ports:
+      - "127.0.0.1:${ETHICLENS_SMTP_PORT:-1025}:1025"
+      - "127.0.0.1:${ETHICLENS_MAILPIT_UI_PORT:-8025}:8025"
+    networks: [ethiclens_net]
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    labels:
+      org.ethiclens.project: "ethiclens"
+
+  # Portable backend container for later deployment. NOT started by default
+  # (F1 runs the backend on the host so it can reach localhost-only Ollama).
+  # Start explicitly: docker compose --profile container up -d backend
+  backend:
+    profiles: ["container"]
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: ethiclens-backend:dev
+    container_name: ethiclens-backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      ETHICLENS_RUNTIME: container
+      ETHICLENS_DB_HOST: db
+      ETHICLENS_DB_PORT: "5432"
+      ETHICLENS_SMTP_HOST: mailpit
+      ETHICLENS_SMTP_PORT: "1025"
+      ETHICLENS_MAILPIT_API_URL: http://mailpit:8025
+      # Container loopback is not the host. Leave empty (AI reported "misconfigured")
+      # unless an explicitly authorised, reachable endpoint is provided.
+      ETHICLENS_OLLAMA_BASE_URL: ${ETHICLENS_CONTAINER_OLLAMA_URL:-http://127.0.0.1:11434}
+      OTEL_SDK_DISABLED: "true"
+    ports:
+      - "127.0.0.1:${ETHICLENS_BACKEND_CONTAINER_PORT:-8001}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [ethiclens_net]
+    labels:
+      org.ethiclens.project: "ethiclens"
+
+volumes:
+  ethiclens_pgdata:
+    name: ethiclens_pgdata
+
+networks:
+  ethiclens_net:
+    name: ethiclens_net

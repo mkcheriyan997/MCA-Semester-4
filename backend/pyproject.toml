@@ -1,0 +1,22 @@
+[project]
+name = "ethiclens-backend"
+version = "0.1.0"
+requires-python = ">=3.10,<3.11"
+description = "EthicLens backend (FastAPI modular monolith). Dependencies pinned in requirements*.txt / requirements.lock."
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: requires live EthicLens services (PostgreSQL, Mailpit) and local Ollama",
+]
+addopts = "-ra"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]

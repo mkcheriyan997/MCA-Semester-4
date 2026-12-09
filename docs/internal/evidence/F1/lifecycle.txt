@@ -1,0 +1,41 @@
+### STOP
+[ethiclens] stopping frontend (pid/pgid 119382)
+[ethiclens] stopping backend (pid/pgid 119370)
+[ethiclens] stopping EthicLens containers
+ Container ethiclens-mailpit  Stopping
+ Container ethiclens-postgres  Stopping
+ Container ethiclens-postgres  Stopped
+ Container ethiclens-mailpit  Stopped
+[ethiclens] done
+### after stop: listeners on project ports
+none
+### containers
+ethiclens-postgres Exited (0) Less than a second ago
+ethiclens-mailpit Exited (0) Less than a second ago
+### volume
+ethiclens_pgdata
+### ownership guard: decoy process with forged pidfile
+[ethiclens] backend: pidfile stale or not owned by EthicLens; not touching that process
+[ethiclens] backend not running
+decoy pid 122657 still alive (not killed) -> guard OK
+### START
+ Container ethiclens-mailpit  Starting
+ Container ethiclens-postgres  Starting
+ Container ethiclens-postgres  Started
+ Container ethiclens-mailpit  Started
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+[ethiclens] starting containers (project: ethiclens)
+[ethiclens] applying migrations
+[ethiclens] starting backend on 127.0.0.1:8000
+[ethiclens] starting frontend on 127.0.0.1:5173
+{"status":"ready","time":"2026-12-09T06:58:59.898258+00:00","version":"0.1.0","environment":"development"
+### START again (idempotent)
+[ethiclens] starting containers (project: ethiclens)
+ Container ethiclens-mailpit  Running
+ Container ethiclens-postgres  Running
+[ethiclens] applying migrations
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+[ethiclens] backend already running (pid 123245)
+[ethiclens] frontend already running (pid 123254)
