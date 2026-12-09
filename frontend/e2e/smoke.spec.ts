@@ -8,7 +8,8 @@ test('landing page loads', async ({ page }) => {
   await page.goto('/')
   await expect(page).toHaveTitle('EthicLens')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Research ethics review')
-  await expect(page.getByText('Development build · F1 foundation')).toBeVisible()
+  await expect(page.getByText('Development build · F2 access foundation')).toBeVisible()
+  await expect(page.getByTestId('header-sign-in')).toHaveAttribute('href', '#/login')
 })
 
 test('dashboard shows live component status from the backend', async ({ page }) => {
@@ -17,14 +18,16 @@ test('dashboard shows live component status from the backend', async ({ page }) 
   await expect(overall).toHaveAttribute('data-status', /ready|degraded/, { timeout: 15_000 })
   await expect(page.getByTestId('component-database')).toContainText('pgvector')
   await expect(page.getByTestId('component-database')).toContainText('passed')
-  await expect(page.getByTestId('component-local-ai')).toContainText('qwen3:8b')
-  // Live stack is expected fully ready in F1 verification.
+  await expect(page.getByTestId('component-local-ai')).toContainText('Configured model available')
+  // F2: public status is minimal - no model names or versions are disclosed.
+  await expect(page.getByTestId('component-local-ai')).not.toContainText('qwen3')
+  // Live stack is expected fully ready in verification runs.
   await expect(overall).toHaveAttribute('data-status', 'ready')
 })
 
 test('planned modules are shown as unavailable, not implemented', async ({ page }) => {
   await page.goto('/#/dashboard')
-  for (const key of ['access', 'knowledge', 'extraction', 'assessment', 'submissions', 'workflows']) {
+  for (const key of ['knowledge', 'extraction', 'assessment', 'submissions', 'workflows']) {
     const item = page.getByTestId(`nav-${key}`)
     await expect(item).toBeDisabled()
     await expect(item).toContainText('Planned')
@@ -36,7 +39,7 @@ test('AI-degraded readiness is displayed without breaking the UI', async ({ page
     const res = await route.fetch()
     const body = await res.json()
     body.status = 'degraded'
-    body.components.ai = { ...body.components.ai, status: 'unavailable', model_available: false, detail: 'simulated' }
+    body.components.ai = { status: 'unavailable', model_available: false }
     body.capabilities.ai_assistance = false
     await route.fulfill({ response: res, json: body })
   })

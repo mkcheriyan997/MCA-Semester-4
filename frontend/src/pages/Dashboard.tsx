@@ -16,6 +16,14 @@ function Sidebar({ onNavigate, label = 'Main' }: { onNavigate?: () => void; labe
         >
           Overview &amp; system status
         </a>
+        <a
+          href="#/login"
+          onClick={onNavigate}
+          data-testid="nav-sign-in"
+          className="mt-1 flex items-center rounded-md px-3 py-2 text-slate-700 hover:bg-slate-50"
+        >
+          Sign in to your workspace
+        </a>
       </div>
       <div>
         <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">Planned modules</p>

@@ -399,3 +399,12 @@ def test_external_expert_is_study_scoped_and_time_boxed(as_user, world, clock):
     clock.advance(days=8)
     api2 = as_user("expert_a")
     assert api2.get(f"/studies/{sid}").status_code == 403
+
+
+def test_people_picker_is_least_privilege(as_user, world):
+    inst = world.institutions["A"]
+    people = as_user("ms_a").get(f"/institutions/{inst}/people")
+    assert people.status_code == 200
+    assert set(people.json()[0]) == {"id", "full_name"}  # no emails or statuses
+    assert as_user("member2_a").get(f"/institutions/{inst}/people").status_code == 403
+    assert as_user("ms_a").get(f"/institutions/{world.institutions['B']}/people").status_code == 403

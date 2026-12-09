@@ -1,4 +1,4 @@
-// Navigation placeholders. These modules are NOT implemented in F1; they are shown
+// Navigation placeholders. These modules are NOT implemented yet; they are shown
 // disabled and labelled with the execution checkpoint where work is planned to start.
 export interface PlannedModule {
   key: string
@@ -7,7 +7,6 @@ export interface PlannedModule {
 }
 
 export const PLANNED_MODULES: PlannedModule[] = [
-  { key: 'access', label: 'Sign-in & permissions', checkpoint: 'F2' },
   { key: 'knowledge', label: 'Knowledge base', checkpoint: 'F3' },
   { key: 'extraction', label: 'Document extraction', checkpoint: 'F4' },
   { key: 'assessment', label: 'HEGEA assessment', checkpoint: 'F5' },

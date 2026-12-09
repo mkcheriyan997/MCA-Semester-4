@@ -102,7 +102,7 @@ def bootstrap_admin(email: str, name: str) -> int:
     return 0
 
 
-def _seed(preenroll: bool):
+def _seed(preenroll: bool, own_platform_admin: bool = False):
     s = get_settings()
     if s.environment not in ("development", "test"):
         print("refused: seeding is only permitted in development/test environments.", file=sys.stderr)
@@ -118,7 +118,7 @@ def _seed(preenroll: bool):
             is not None
         )
         seeder = Seeder(db, s, preenroll_mfa=preenroll)
-        world = seeder.build(with_platform_admin=not has_admin)
+        world = seeder.build(with_platform_admin=own_platform_admin or not has_admin)
         audit.governance(
             db,
             action="dev.synthetic_seed",
@@ -154,7 +154,7 @@ def seed_e2e(out: str) -> int:
     if REPO_ROOT / ".run" not in path.parents:
         print("refused: --out must be inside the gitignored .run/ directory.", file=sys.stderr)
         return 2
-    s, world = _seed(preenroll=True)
+    s, world = _seed(preenroll=True, own_platform_admin=True)  # e2e needs its own synthetic admin
     if world is None:
         return 3
     _write_private(path, json.dumps(world.as_dict(), indent=2))

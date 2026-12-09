@@ -1,29 +1,23 @@
-// Typed client for the EthicLens health API. Requests go through the Vite dev proxy (/api).
+// Typed client for the public EthicLens health API. Requests go through the Vite dev proxy (/api).
 
 export type ComponentStatus = 'ok' | 'degraded' | 'unavailable' | 'disabled' | 'misconfigured' | 'error'
 
+// Public readiness is deliberately minimal (F2): statuses and booleans only. Versions,
+// model names and error detail are available to platform administrators at
+// /api/v1/admin/diagnostics.
 export interface DatabaseComponent {
   status: 'ok' | 'error'
-  server_version: string | null
-  pgvector_version: string | null
   vector_query_ok: boolean
-  detail: string | null
 }
 
 export interface AIComponent {
-  provider: string
   status: ComponentStatus
-  model: string | null
   model_available: boolean
-  server_version: string | null
-  detail: string | null
 }
 
 export interface Readiness {
   status: 'ready' | 'degraded' | 'not_ready'
   time: string
-  version: string
-  environment: string
   components: {
     application: { status: 'ok' }
     database: DatabaseComponent
@@ -34,8 +28,6 @@ export interface Readiness {
 
 export interface Liveness {
   status: 'alive'
-  app: string
-  version: string
   time: string
 }
 

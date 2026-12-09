@@ -117,24 +117,19 @@ export function SystemStatusPanel({ status }: { status: SystemStatus }) {
         </div>
       </div>
 
+      <p className="text-xs text-slate-500">
+        Public status shows availability only. Versions and diagnostic detail are restricted to platform administrators.
+      </p>
       <div className="grid gap-4 md:grid-cols-3">
         <Card title="Application" status={liveness?.status === 'alive' ? 'ok' : 'error'}>
           <Row k="API" v={liveness ? 'responding' : 'no response'} />
-          <Row k="Version" v={readiness.version} />
-          <Row k="Environment" v={readiness.environment} />
         </Card>
         <Card title="Database" status={db.status}>
-          <Row k="PostgreSQL" v={db.server_version} />
-          <Row k="pgvector" v={db.pgvector_version} />
-          <Row k="Vector query" v={db.vector_query_ok ? 'passed' : 'failed'} />
-          {db.detail && <Row k="Detail" v={db.detail} />}
+          <Row k="Connection" v={db.status === 'ok' ? 'available' : 'unavailable'} />
+          <Row k="Vector search (pgvector) check" v={db.vector_query_ok ? 'passed' : 'failed'} />
         </Card>
         <Card title="Local AI" status={ai.status}>
-          <Row k="Provider" v={ai.provider} />
-          <Row k="Model" v={ai.model} />
-          <Row k="Model installed" v={ai.model_available ? 'yes' : 'no'} />
-          <Row k="Server" v={ai.server_version} />
-          {ai.detail && <Row k="Detail" v={ai.detail} />}
+          <Row k="Configured model available" v={ai.model_available ? 'yes' : 'no'} />
         </Card>
       </div>
     </div>

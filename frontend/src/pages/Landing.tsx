@@ -27,10 +27,13 @@ export function Landing({ status }: { status: SystemStatus }) {
           <Logo className="text-ink-900" />
           <nav className="flex items-center gap-3">
             <span className="hidden rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800 ring-1 ring-amber-600/20 sm:inline">
-              Development build · F1 foundation
+              Development build · F2 access foundation
             </span>
-            <a href="#/dashboard" className="rounded-md bg-brand-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-800">
-              Open dashboard
+            <a href="#/dashboard" className="rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">
+              System status
+            </a>
+            <a href="#/login" data-testid="header-sign-in" className="rounded-md bg-brand-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-800">
+              Sign in
             </a>
           </nav>
         </div>
@@ -50,8 +53,11 @@ export function Landing({ status }: { status: SystemStatus }) {
               structured intake, evidence-linked AI assistance and transparent, human-led decisions.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href="#/dashboard" className="rounded-md bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-800">
-                Open dashboard
+              <a href="#/login" className="rounded-md bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-800">
+                Sign in
+              </a>
+              <a href="#/dashboard" className="rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50">
+                System status
               </a>
               <span className="inline-flex items-center gap-2 text-sm text-slate-600" data-testid="landing-status">
                 System status <StatusBadge status={status.error ? 'error' : r?.status} label={summary} />

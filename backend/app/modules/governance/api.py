@@ -631,6 +631,35 @@ def list_members(
     return sorted(out, key=lambda r: r["user"].get("full_name", ""))
 
 
+@router.get("/institutions/{institution_id}/people")
+def people_picker(
+    institution_id: uuid.UUID,
+    request: Request,
+    principal: Principal = Depends(require_principal),
+    db: Session = Depends(get_db),
+):
+    """Least-privilege directory (id + name of ACTIVE members only) for people who must pick
+    a person for a duty they hold (appointments, assignments, expert engagement)."""
+    perms = ("institution.user.read", "committee.appointment.manage", "committee.assignment.manage")
+    allowed = any(
+        g.institution_id == institution_id and set(perms) & set(principal.catalog.role_permissions.get(g.role_key, ()))
+        for g in principal.grants
+    )
+    if not allowed:
+        raise deny(request, principal, action="people.list", reason="no_permission", institution_id=institution_id)
+    rows = db.execute(
+        select(User.id, User.full_name)
+        .join(InstitutionMembership, InstitutionMembership.user_id == User.id)
+        .where(
+            InstitutionMembership.institution_id == institution_id,
+            InstitutionMembership.status == "active",
+            User.status == "active",
+        )
+        .order_by(User.full_name)
+    ).all()
+    return [{"id": str(i), "full_name": n} for i, n in rows]
+
+
 @router.post("/institutions/{institution_id}/invitations", status_code=201)
 def invite_member(
     institution_id: uuid.UUID,

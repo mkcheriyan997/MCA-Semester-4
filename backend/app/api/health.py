@@ -38,8 +38,7 @@ def _now() -> str:
 
 @router.get("/live")
 async def live() -> dict:
-    s = get_settings()
-    return {"status": "alive", "app": s.app_name, "version": __version__, "time": _now()}
+    return {"status": "alive", "time": _now()}  # F2: no version disclosure on public endpoints
 
 
 @router.get("/ready")
