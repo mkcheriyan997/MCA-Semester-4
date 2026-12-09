@@ -30,3 +30,21 @@ class RequestContextMiddleware(BaseHTTPMiddleware):
             },
         )
         return response
+
+
+class SecurityHeadersMiddleware(BaseHTTPMiddleware):
+    """API responses: no caching of authenticated data, no framing, no MIME sniffing, a
+    restrictive CSP (JSON only) and no referrer leakage (FR-SEC-01 / SEC-29 foundation)."""
+
+    async def dispatch(self, request: Request, call_next):
+        response = await call_next(request)
+        h = response.headers
+        h.setdefault("X-Content-Type-Options", "nosniff")
+        h.setdefault("X-Frame-Options", "DENY")
+        h.setdefault("Referrer-Policy", "no-referrer")
+        h.setdefault("Cross-Origin-Opener-Policy", "same-origin")
+        h.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        if request.url.path.startswith("/api/"):
+            h.setdefault("Cache-Control", "no-store")
+            h.setdefault("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
+        return response

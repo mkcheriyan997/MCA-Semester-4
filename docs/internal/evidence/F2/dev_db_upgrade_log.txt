@@ -1,0 +1,3 @@
+INFO  [alembic.runtime.migration] Running upgrade 0001_enable_pgvector -> 0002, F2: identity, governance and audit schema (tables, keys, constraints, indexes).
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, F2: reference data - roles, permissions, role-permission matrix and record classes.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, F2: runtime database role, least-privilege grants, row-level security (tenant

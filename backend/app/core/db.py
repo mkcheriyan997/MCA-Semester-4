@@ -1,4 +1,9 @@
-"""Database engine and readiness probe (PostgreSQL + pgvector)."""
+"""Database engines and readiness probe (PostgreSQL + pgvector).
+
+* ``get_engine()``       runtime role (ethiclens_app): RLS enforced, used by the API.
+* ``get_owner_engine()`` schema owner: migrations, explicit CLI commands, test fixtures.
+Both hide bound parameters in error messages so secrets never reach logs.
+"""
 
 from __future__ import annotations
 
@@ -8,27 +13,31 @@ from functools import lru_cache
 
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
-from sqlalchemy.orm import sessionmaker
 
 from app.core.config import get_settings
 
 log = logging.getLogger("ethiclens.db")
 
 
-@lru_cache
-def get_engine() -> Engine:
+def make_engine(url: str, **kw) -> Engine:
     s = get_settings()
     return create_engine(
-        s.database_url,
+        url,
         pool_pre_ping=True,
-        pool_size=5,
-        max_overflow=5,
+        hide_parameters=True,
         connect_args={"connect_timeout": s.db_connect_timeout_s},
+        **kw,
     )
 
 
-def get_sessionmaker() -> sessionmaker:
-    return sessionmaker(bind=get_engine(), expire_on_commit=False)
+@lru_cache
+def get_engine() -> Engine:
+    return make_engine(get_settings().database_url, pool_size=5, max_overflow=5)
+
+
+@lru_cache
+def get_owner_engine() -> Engine:
+    return make_engine(get_settings().database_owner_url, pool_size=2, max_overflow=0)
 
 
 @dataclass
@@ -41,6 +50,10 @@ class DatabaseStatus:
 
     def as_dict(self) -> dict:
         return self.__dict__.copy()
+
+    def public_dict(self) -> dict:
+        """Minimal, non-sensitive view for unauthenticated health checks."""
+        return {"status": self.status, "vector_query_ok": self.vector_query_ok}
 
 
 def check_database(engine: Engine | None = None) -> DatabaseStatus:

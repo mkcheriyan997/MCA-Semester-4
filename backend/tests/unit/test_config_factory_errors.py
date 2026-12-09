@@ -20,17 +20,17 @@ def test_factory_disabled():
 
 
 async def test_factory_container_rejects_loopback():
-    p = build_ai_provider(
-        Settings(_env_file=None, runtime="container", ollama_base_url="http://127.0.0.1:11434")
-    )
+    p = build_ai_provider(Settings(_env_file=None, runtime="container", ollama_base_url="http://127.0.0.1:11434"))
     assert isinstance(p, DisabledProvider)
     assert (await p.health()).status == "misconfigured"
 
 
 def test_database_url_does_not_leak_in_repr():
-    s = Settings(_env_file=None, db_password="s3cret")
+    s = Settings(_env_file=None, db_password="s3cret", db_app_password="app-s3cret", secret_key="k" * 40)
     assert "s3cret" not in repr(s)
-    assert "s3cret" in s.database_url
+    # F2: the application uses the least-privileged runtime role; migrations use the owner.
+    assert "ethiclens_app:app-s3cret@" in s.database_url
+    assert ":s3cret@" in s.database_owner_url and "app-s3cret" not in s.database_owner_url
 
 
 def test_check_database_unreachable_does_not_raise(unused_port):

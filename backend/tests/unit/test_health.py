@@ -52,7 +52,10 @@ def test_ready_all_ok(client):
     body = r.json()
     assert r.status_code == 200
     assert body["status"] == "ready"
-    assert body["components"]["database"]["pgvector_version"] == "0.8.7"
+    # F2: public readiness is minimal - no versions, model names or error detail.
+    assert body["components"]["database"] == {"status": "ok", "vector_query_ok": True}
+    assert body["components"]["ai"] == {"status": "ok", "model_available": True}
+    assert "version" not in body and "environment" not in body
     assert body["capabilities"] == {"manual_workflow": True, "ai_assistance": True}
 
 
@@ -85,9 +88,29 @@ def test_ready_with_real_adapter_on_unused_port(client, unused_port):
     assert r.status_code == 200
     assert body["status"] == "degraded"
     assert body["components"]["ai"]["status"] == "unavailable"
-    assert "unreachable" in body["components"]["ai"]["detail"]
+    assert "detail" not in body["components"]["ai"]  # detail only via /admin/diagnostics
 
 
 def test_ready_with_disabled_provider(client):
     _override(DB_OK, DisabledProvider())
     assert client.get("/api/v1/health/ready").json()["components"]["ai"]["status"] == "disabled"
+
+
+def test_ready_hides_failure_detail(client):
+    _override(DB_DOWN, FakeAI("ok"))
+    r = client.get("/api/v1/health/ready")
+    assert "detail" not in r.json()["components"]["database"]
+    assert "OperationalError" not in r.text
+
+
+def test_diagnostics_requires_authentication(client):
+    r = client.get("/api/v1/admin/diagnostics")
+    assert r.status_code == 401
+
+
+def test_security_headers_on_api(client):
+    r = client.get("/api/v1/health/live")
+    assert r.headers["cache-control"] == "no-store"
+    assert r.headers["x-content-type-options"] == "nosniff"
+    assert r.headers["x-frame-options"] == "DENY"
+    assert "default-src 'none'" in r.headers["content-security-policy"]
