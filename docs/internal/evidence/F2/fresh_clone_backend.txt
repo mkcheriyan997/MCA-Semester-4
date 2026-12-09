@@ -1,0 +1,5 @@
+# Fresh clone (scratchpad) backend check 2026-12-09T13:48:34+05:30
+- git clone of HEAD 7dd21a1 into a scratch directory; python3 -m venv; pip install --no-deps -r requirements-dev.lock
+- pip check: No broken requirements found
+- pytest tests/unit: 73 passed
+- note: lockfiles pin exact versions but not hashes (--require-hashes not usable yet; open item)

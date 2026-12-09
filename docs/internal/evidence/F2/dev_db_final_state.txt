@@ -1,0 +1,10 @@
+# dev DB 'ethiclens' final F2 state (owner connection, metadata only)
+alembic: [('0005',)]
+tables: [(20,)]
+rls tables: [('appointments',), ('conflict_declarations',), ('ethics_committees',), ('governance_audit_trail',), ('institution_memberships',), ('institutions',), ('review_assignments',), ('role_assignments',), ('studies',)]
+vector: [('0.8.7',)]
+app role (super, bypassrls, createdb, createrole): [(False, False, False, False)]
+app DELETE grants: [(0,)]
+catalogue roles/permissions/role_permissions/record_classes: [(15, 20, 50, 14)]
+non-synthetic institutions: [(0,)]
+audit chain first broken seq (NULL = intact): [(None,)]

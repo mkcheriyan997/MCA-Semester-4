@@ -1,0 +1,30 @@
+# F2 lifecycle check 2026-12-09T13:48:04+05:30
+## stop
+[ethiclens] stopping frontend (pid/pgid 218831)
+[ethiclens] stopping backend (pid/pgid 218774)
+[ethiclens] stopping EthicLens containers
+[ethiclens] done
+## listeners after stop (EthicLens ports 5173 8000 55432 1025 8025)
+(none)
+## volume kept
+ethiclens_pgdata
+## start
+[ethiclens] starting containers (project: ethiclens)
+[ethiclens] applying migrations
+[ethiclens] starting backend on 127.0.0.1:8000
+[ethiclens] starting frontend on 127.0.0.1:5173
+## start again (idempotent)
+[ethiclens] starting containers (project: ethiclens)
+[ethiclens] applying migrations
+[ethiclens] backend already running (pid 230488)
+[ethiclens] frontend already running (pid 230545)
+## public readiness
+{"status":"ready","time":"2026-12-09T08:18:13.639771+00:00","components":{"application":{"status":"ok"},"database":{"status":"ok","vector_query_ok":true},"ai":{"status":"ok","model_available":true}},"capabilities":{"manual_workflow":true,"ai_assistance":true}}
+## diagnostics without session
+401
+## response headers
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+cache-control: no-store
+content-security-policy: default-src 'none'; frame-ancestors 'none'

@@ -14,7 +14,9 @@ Ollama via a provider-independent AI interface, Mailpit for dev mail.
 - Start / status / stop: `scripts/start.sh` · `scripts/status.sh` · `scripts/stop.sh` (`--down` removes containers; volume always kept)
 - Tests: `scripts/test.sh unit|integration|frontend|e2e|all` (integration/e2e need the running stack)
 - LabOps read-only check: `scripts/labops_check.sh > <file outside repo>`
-- New migration: `cd backend && .venv/bin/alembic revision -m "..."`
+- New migration: `cd backend && .venv/bin/alembic revision -m "..."` (runs as the owner role)
+- First platform admin (explicit, passwordless invite via Mailpit): `cd backend && .venv/bin/python -m app.cli bootstrap-admin --email ... --name ...`
+- Synthetic demo data (dev only): `cd backend && .venv/bin/python -m app.cli seed-demo` → `.run/demo-credentials.txt`
 
 ## Ports (all 127.0.0.1)
 frontend 5173 · backend 8000 · postgres 55432 · mailpit SMTP 1025 / UI 8025 · backend container (optional) 8001 · Ollama 11434 (host service, not ours)
@@ -29,6 +31,13 @@ frontend 5173 · backend 8000 · postgres 55432 · mailpit SMTP 1025 / UI 8025 �
 - Scope: work only on the current checkpoint (F0–F9 sequence in `docs/internal/CHECKPOINTS.md`). Do not start the next checkpoint without user instruction.
 
 ## Conventions
+- Database roles: owner `ethiclens` for migrations/CLI/tests; the API connects as `ethiclens_app` (no superuser,
+  no BYPASSRLS, no DELETE). Never point the API at the owner role or weaken RLS/grants to make a feature work.
+- Authorization goes through `app.engines.authz` (`check`/`authorize` in `app/api/deps.py`); deny by default,
+  audit denials. EC roles derive from appointment records only. Admins get no confidential/review/vote rights.
+- Audit: governance trail and security log are separate and append-only; never log or store passwords,
+  tokens, recovery codes, TOTP secrets or document content (`audit.sanitize`).
+- Integration tests that change data use disposable `ethiclens_t_*` databases (`tests/support/dbtools.py`).
 - Backend: `backend/app/{core,api,ai,modules,engines,workers}`; app code depends on `app.ai.AIProvider`, never on a provider directly. Readiness: DB down ⇒ 503 not_ready; AI down ⇒ 200 degraded (manual workflow stays available).
 - Pin dependencies (backend `requirements*.txt` + `requirements.lock`; frontend exact versions + `package-lock.json`; images by tag+digest).
 - Ruff for Python, ESLint + `tsc` for TS. Tests must pass before commit; record results in `docs/internal/TEST_STATUS.md`.
