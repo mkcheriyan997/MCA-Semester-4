@@ -358,6 +358,11 @@ def _grant(
         raise deny(request, principal, action="role.grant", reason="self_grant", **common)
     if role_key == "platform_admin":
         raise deny(request, principal, action="role.grant", reason="platform_admin_not_grantable_via_api", **common)
+    if cat.role_scope.get(role_key) == "platform":
+        # platform-scoped roles (e.g. platform_knowledge_steward) are granted only by the operator CLI
+        raise deny(
+            request, principal, action="role.grant", reason="platform_scoped_role_not_grantable_via_api", **common
+        )
     if via == "appointment":
         raise deny(
             request,

@@ -60,3 +60,6 @@ benchmarks/raw/
 .vscode/
 .idea/
 .DS_Store
+
+# F3: preserved source originals, extracted artefacts and local model weights (never commit)
+.data/

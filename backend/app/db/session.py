@@ -26,6 +26,8 @@ class TenantContext:
     user_id: uuid.UUID | None = None
     tenant_ids: tuple[uuid.UUID, ...] = field(default_factory=tuple)
     platform: bool = False
+    # Knowledge-base write mode ('' | 'global' | 'tenant'), set only after authorisation (0006 RLS).
+    kb_write: str = ""
 
 
 EMPTY = TenantContext()
@@ -35,11 +37,13 @@ def apply_context(conn: Connection, ctx: TenantContext) -> None:
     conn.exec_driver_sql(
         "SELECT set_config('ethiclens.user_id', %s, true), "
         "set_config('ethiclens.tenant_ids', %s, true), "
-        "set_config('ethiclens.platform', %s, true)",
+        "set_config('ethiclens.platform', %s, true), "
+        "set_config('ethiclens.kb_write', %s, true)",
         (
             str(ctx.user_id) if ctx.user_id else "",
             "{" + ",".join(str(t) for t in ctx.tenant_ids) + "}",
             "on" if ctx.platform else "off",
+            ctx.kb_write if ctx.kb_write in ("global", "tenant") else "",
         ),
     )
 

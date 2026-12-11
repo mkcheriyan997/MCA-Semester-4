@@ -24,10 +24,11 @@ FAST_ARGON = {"password_hash_time_cost": 1, "password_hash_memory_kib": 8192, "p
 
 
 @pytest.fixture(scope="session")
-def db_settings():
+def db_settings(tmp_path_factory):
     with disposable_database() as s:
         upgrade(s, "head")
-        yield s.model_copy(update=FAST_ARGON)
+        # F3: preserved originals of the disposable database live in a disposable store too
+        yield s.model_copy(update=FAST_ARGON | {"kb_store_dir": tmp_path_factory.mktemp("kbstore")})
 
 
 @pytest.fixture(scope="session")

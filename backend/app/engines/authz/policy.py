@@ -129,6 +129,12 @@ def decide(
     if not grants:
         return Decision(False, "no_permission")
 
+    if scope == "global":
+        # Globally available content (e.g. published official guidelines): any effective grant
+        # that carries the permission suffices. No institution scope, appointment, assignment or
+        # study is required - study-level controls apply to study actions, not to guideline access.
+        return Decision(True, ALLOW, grants[0].role_key)
+
     if scope == "platform":
         for g in grants:
             if g.institution_id is None:
@@ -199,6 +205,28 @@ def decide(
         # study.vote.cast (eligibility only), study.conflict.declare
         return Decision(True, ALLOW, g.role_key)
     return Decision(False, reason)
+
+
+def institutions_permitting(
+    subject: Subject,
+    permission: str,
+    *,
+    now: datetime,
+    role_permissions: Mapping[str, frozenset[str]],
+    role_requires_mfa: Mapping[str, bool],
+) -> frozenset[uuid.UUID]:
+    """Institutions in which the subject currently holds an effective grant (assignment OR valid
+    appointment) carrying ``permission``. Used to filter institution-specific content BEFORE
+    ranking; empty when the base checks (account status, MFA) fail."""
+    if _base_checks(subject, requires_mfa(subject, role_requires_mfa, now)) is not None:
+        return frozenset()
+    return frozenset(
+        g.institution_id
+        for g in effective_grants(subject, now)
+        if g.institution_id is not None
+        and g.institution_id in subject.active_institutions
+        and permission in role_permissions.get(g.role_key, ())
+    )
 
 
 def appointment_expiry_instant(ap: AppointmentView) -> datetime | None:

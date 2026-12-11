@@ -43,11 +43,24 @@ if [[ "${1:-}" == "--relock" ]]; then
   tmp="$(mktemp -d)"
   python3 -m venv "$tmp/rt" && "$tmp/rt/bin/pip" install -q --upgrade pip==26.3 && "$tmp/rt/bin/pip" install -q -r requirements.txt
   { echo "# Runtime lock (Python 3.10.12): fresh venv + 'pip install -r requirements.txt' + 'pip freeze'. Regenerate: scripts/setup.sh --relock"; "$tmp/rt/bin/pip" freeze; } > requirements.lock
-  { echo "# Dev lock (Python 3.10.12): runtime + requirements-dev.txt. Regenerate: scripts/setup.sh --relock"; .venv/bin/pip freeze; } > requirements-dev.lock
+  "$tmp/rt/bin/pip" freeze | sort -f > "$tmp/rt.txt"
+  "$tmp/rt/bin/pip" install -q -r requirements-embeddings.txt
+  "$tmp/rt/bin/pip" freeze | sort -f > "$tmp/em.txt"
+  { echo "# Embeddings lock (Python 3.10.12): packages required by requirements-embeddings.txt beyond requirements.lock. Regenerate: scripts/setup.sh --relock"
+    echo "--extra-index-url https://download.pytorch.org/whl/cpu"; comm -13 "$tmp/rt.txt" "$tmp/em.txt"; } > requirements-embeddings.lock
+  { echo "# Dev lock (Python 3.10.12): runtime + embeddings + requirements-dev.txt. Regenerate: scripts/setup.sh --relock"
+    echo "--extra-index-url https://download.pytorch.org/whl/cpu"; .venv/bin/pip freeze; } > requirements-dev.lock
   rm -rf -- "${tmp:?}"
-  log "requirements.lock and requirements-dev.lock regenerated"
+  log "requirements.lock, requirements-embeddings.lock and requirements-dev.lock regenerated"
 fi
 .venv/bin/python -m pip check
+# F3: the embedding model is never downloaded by setup (explicit, recorded acquisition only).
+model_dir="$ROOT/.data/models/BAAI__bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+if [[ -f "$model_dir/MANIFEST.json" ]]; then
+  log "embedding model present: $model_dir (verified against MANIFEST.json at load time)"
+else
+  log "embedding model NOT present ($model_dir): semantic search will be unavailable; keyword search still works"
+fi
 
 cd "$ROOT/frontend"
 npm ci --no-audit --no-fund

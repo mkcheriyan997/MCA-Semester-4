@@ -102,6 +102,33 @@ class Settings(BaseSettings):
     ai_temperature: float = 0.0
     ai_max_tokens: int = 512
 
+    # --- knowledge base (F3)
+    kb_store_dir: Path = REPO_ROOT / ".data" / "kb"
+    kb_references_dir: Path = Path.home() / "EthicLens-References"
+    kb_acquired_dir: Path = Path.home() / "EthicLens-Sources"
+    kb_max_file_bytes: int = 50 * 1024 * 1024
+    kb_max_pdf_pages: int = 600
+    kb_extract_memory_mb: int = 2048
+    kb_extract_cpu_s: int = 300
+    kb_extract_timeout_s: int = 360
+    kb_docx_max_uncompressed_bytes: int = 100 * 1024 * 1024
+    kb_job_lease_s: int = 900
+    kb_rrf_k: int = 60
+    kb_candidate_k: int = 50
+    kb_max_results: int = 50
+    kb_weak_similarity: float = 0.60  # calibrated by the F3 retrieval benchmark
+    embedding_enabled: bool = True
+    embedding_model_repo: str = "BAAI/bge-small-en-v1.5"
+    embedding_model_revision: str = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    embedding_model_dir: Path = (
+        REPO_ROOT / ".data" / "models" / "BAAI__bge-small-en-v1.5" / "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    )
+    embedding_dimensions: int = 384
+    embedding_max_tokens: int = 512
+    embedding_batch_size: int = 32
+    embedding_threads: int = 4
+    embedding_query_instruction: str = "Represent this sentence for searching relevant passages: "
+
     # Development mail (Mailpit). Non-production must target a local capture server.
     smtp_host: str = "127.0.0.1"
     smtp_port: int = 1025

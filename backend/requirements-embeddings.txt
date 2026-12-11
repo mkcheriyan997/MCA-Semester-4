@@ -1,0 +1,7 @@
+# F3: optional local semantic-retrieval layer (CPU only). Without it the knowledge base runs
+# keyword-only and semantic/hybrid search answers 503 (manual workflow unaffected).
+# Model weights are NOT installed by pip: BAAI/bge-small-en-v1.5 revision
+# 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a lives in .data/models (outside Git, SHA-256 manifest).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+sentence-transformers==6.3.0

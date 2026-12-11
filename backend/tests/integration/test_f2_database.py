@@ -229,9 +229,9 @@ def test_upgrade_from_f1_baseline_preserves_extension():
         upgrade(s, "head")
         eng = make_engine(s.database_owner_url)
         with eng.connect() as c:
-            assert c.execute(text("SELECT version_num FROM alembic_version")).scalar() == "0005"
+            assert c.execute(text("SELECT version_num FROM alembic_version")).scalar() == "0006"
             assert c.execute(text("SELECT '[1,2,3]'::vector <-> '[1,2,4]'::vector")).scalar() == 1.0
-            assert c.execute(text("SELECT count(*) FROM roles")).scalar() == 15
+            assert c.execute(text("SELECT count(*) FROM roles")).scalar() == 17  # F3 adds two knowledge roles
         eng.dispose()
 
 

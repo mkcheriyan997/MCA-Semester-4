@@ -9,6 +9,15 @@ python -m app.cli seed-demo        (development only) synthetic demo institution
     random passwords written to the gitignored .run/demo-credentials.txt (mode 600).
 python -m app.cli seed-e2e --out F (development/test only) synthetic Playwright fixtures
     with pre-enrolled TOTP secrets, written to F (mode 600; keep under .run/).
+
+Knowledge base (F3):
+python -m app.cli kb-bootstrap      import the SA-4b source registry and requirement baseline from
+    the read-only reference directory, register the preserved core originals, queue ingestion.
+python -m app.cli kb-worker [--once] process queued ingestion/embedding jobs (runtime DB role, RLS).
+python -m app.cli kb-link           link imported requirements to ingested source locations.
+python -m app.cli kb-report --out F  write the coverage / import / embedding report (JSON).
+python -m app.cli grant-platform-role --email E --role platform_knowledge_steward
+    explicit operator grant of a platform-scoped role (never available through the API).
 """
 
 from __future__ import annotations
@@ -162,6 +171,151 @@ def seed_e2e(out: str) -> int:
     return 0
 
 
+def _kb_paths():
+    from app.modules.knowledge.baseline import BaselinePaths
+
+    s = get_settings()
+    return s, BaselinePaths(Path(s.kb_references_dir), Path(s.kb_acquired_dir))
+
+
+def kb_bootstrap() -> int:
+    from app.modules.knowledge import baseline, ingest
+    from app.modules.knowledge.models import KbDocumentVersion, KbExtractionRun
+    from app.modules.knowledge.store import OriginalStore
+
+    s, paths = _kb_paths()
+    if not (paths.references / baseline.WORKBOOK).is_file():
+        print("error: reference workbook not found under ETHICLENS_KB_REFERENCES_DIR", file=sys.stderr)
+        return 2
+    store = OriginalStore(Path(s.kb_store_dir))
+    db = session_factory(get_owner_engine())()
+    try:
+        out = {"registry": baseline.import_source_registry(db, paths)}
+        out["documents"] = baseline.register_core_documents(db, paths, store)
+        out["requirements"] = baseline.import_requirements(db, paths)
+        queued = 0
+        for v in db.execute(select(KbDocumentVersion).where(KbDocumentVersion.lifecycle_status == "current")).scalars():
+            done = db.execute(
+                select(KbExtractionRun.id).where(
+                    KbExtractionRun.version_id == v.id, KbExtractionRun.status == "succeeded"
+                )
+            ).first()
+            if done is None:
+                ingest.enqueue(db, v.id, "extract_index", institution_id=v.institution_id, created_by=None)
+                queued += 1
+        out["jobs_queued"] = queued
+        audit.governance(
+            db,
+            action="kb.baseline.import",
+            outcome="success",
+            actor=audit.AuditActor(None, ("system:cli",)),
+            object_type="kb_import",
+            details={"jobs_queued": queued},
+        )
+        db.commit()
+    finally:
+        db.close()
+    print(json.dumps(out, indent=1, default=str))
+    return 0
+
+
+def kb_worker(once: bool) -> int:
+    from app.ai.embeddings import get_embedding_provider
+    from app.core.db import get_engine
+    from app.modules.knowledge import ingest
+    from app.modules.knowledge.store import OriginalStore
+
+    s = get_settings()
+    sf = session_factory(get_engine())  # runtime role: RLS applies to every write
+    store = OriginalStore(Path(s.kb_store_dir))
+    if once:
+        r = ingest.run_one(sf, s, store, lambda: get_embedding_provider(s))
+        print(json.dumps(r, default=str))
+        return 0
+    ingest.drain(
+        sf,
+        s,
+        store,
+        lambda: get_embedding_provider(s),
+        log=lambda r: print(
+            json.dumps(
+                {k: r[k] for k in ("job_id", "kind", "status") if k in r}
+                | ({"error": r["error"]} if "error" in r else {})
+            ),
+            flush=True,
+        ),
+    )
+    return 0
+
+
+def kb_link() -> int:
+    from app.modules.knowledge.links import link_requirements
+
+    db = session_factory(get_owner_engine())()
+    try:
+        out = link_requirements(db)
+        db.commit()
+    finally:
+        db.close()
+    print(json.dumps(out, indent=1))
+    return 0
+
+
+def kb_report(out_path: str) -> int:
+    from app.modules.knowledge.report import build_report
+
+    db = session_factory(get_owner_engine())()
+    try:
+        rep = build_report(db)
+    finally:
+        db.close()
+    Path(out_path).write_text(json.dumps(rep, indent=1, default=str, sort_keys=True) + "\n")
+    print(f"written {out_path}")
+    return 0
+
+
+def grant_platform_role(email: str, role: str) -> int:
+    if role != "platform_knowledge_steward":
+        print("error: only platform_knowledge_steward can be granted with this command", file=sys.stderr)
+        return 2
+    try:
+        email_n = normalize_email(email)
+    except ValueError:
+        print("error: invalid email address", file=sys.stderr)
+        return 2
+    db = session_factory(get_owner_engine())()
+    try:
+        user = db.execute(select(User).where(User.email == email_n)).scalar_one_or_none()
+        if user is None or user.status != "active":
+            print("error: no active account with that email", file=sys.stderr)
+            return 3
+        exists = db.execute(
+            select(RoleAssignment.id).where(
+                RoleAssignment.user_id == user.id, RoleAssignment.role_key == role, RoleAssignment.status == "active"
+            )
+        ).first()
+        if exists:
+            print("already granted")
+            return 0
+        db.add(
+            RoleAssignment(user_id=user.id, role_key=role, institution_id=None, valid_from=datetime.now().astimezone())
+        )
+        audit.governance(
+            db,
+            action="role.grant",
+            outcome="success",
+            actor=audit.AuditActor(None, ("system:cli",)),
+            object_type="user",
+            object_id=user.id,
+            details={"role_key": role, "via": "operator_cli"},
+        )
+        db.commit()
+    finally:
+        db.close()
+    print(f"granted {role}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="python -m app.cli")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -171,9 +325,28 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("seed-demo")
     e = sub.add_parser("seed-e2e")
     e.add_argument("--out", required=True)
+    sub.add_parser("kb-bootstrap")
+    w = sub.add_parser("kb-worker")
+    w.add_argument("--once", action="store_true")
+    sub.add_parser("kb-link")
+    r = sub.add_parser("kb-report")
+    r.add_argument("--out", required=True)
+    g = sub.add_parser("grant-platform-role")
+    g.add_argument("--email", required=True)
+    g.add_argument("--role", required=True)
     a = p.parse_args(argv)
     if a.cmd == "bootstrap-admin":
         return bootstrap_admin(a.email, a.name)
+    if a.cmd == "kb-bootstrap":
+        return kb_bootstrap()
+    if a.cmd == "kb-worker":
+        return kb_worker(a.once)
+    if a.cmd == "kb-link":
+        return kb_link()
+    if a.cmd == "kb-report":
+        return kb_report(a.out)
+    if a.cmd == "grant-platform-role":
+        return grant_platform_role(a.email, a.role)
     if a.cmd == "seed-demo":
         return seed_demo()
     return seed_e2e(a.out)
