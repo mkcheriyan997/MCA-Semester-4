@@ -66,3 +66,23 @@ export async function api<T>(method: string, path: string, body?: unknown, timeo
 export const get = <T,>(path: string) => api<T>('GET', path)
 export const post = <T,>(path: string, body: unknown = {}) => api<T>('POST', path, body)
 export const patch = <T,>(path: string, body: unknown) => api<T>('PATCH', path, body)
+
+/** Raw-body upload (PDF/DOCX bytes) with the same CSRF/session handling as JSON requests. */
+export async function upload<T>(path: string, file: Blob, timeoutMs = 60000): Promise<T> {
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs)
+  const headers: Record<string, string> = { Accept: 'application/json', 'Content-Type': 'application/octet-stream' }
+  const t = csrfToken()
+  if (t) headers['X-CSRF-Token'] = t
+  try {
+    const res = await fetch(`/api/v1${path}`, { method: 'POST', headers, body: file, credentials: 'same-origin', signal: ctrl.signal })
+    const data = (res.headers.get('content-type') ?? '').includes('application/json') ? await res.json() : null
+    if (!res.ok) throw new ApiError(res.status, data?.error?.code ?? `http_${res.status}`, data?.error?.message ?? `HTTP ${res.status}`)
+    return data as T
+  } catch (err) {
+    if (err instanceof ApiError) throw err
+    throw new ApiError(0, 'unreachable', 'The upload did not complete. Check that EthicLens is running.')
+  } finally {
+    clearTimeout(timer)
+  }
+}

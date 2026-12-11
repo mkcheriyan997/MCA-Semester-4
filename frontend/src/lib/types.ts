@@ -136,9 +136,11 @@ export const ROLE_LABELS: Record<string, string> = {
   ec_member: 'EC Member',
   ec_alternate_member: 'EC Alternate Member',
   ec_special_invitee: 'EC Special Invitee',
+  knowledge_steward: 'Knowledge steward',
+  platform_knowledge_steward: 'Platform knowledge steward',
 }
 
-export const INSTITUTION_GRANTABLE = ['institution_auditor', 'ec_secretariat_staff', 'finance_officer', 'researcher']
+export const INSTITUTION_GRANTABLE = ['institution_auditor', 'ec_secretariat_staff', 'finance_officer', 'researcher', 'knowledge_steward']
 
 export const APPOINTMENT_CATEGORIES: [string, string][] = [
   ['chair', 'Chairperson'],

@@ -7,7 +7,6 @@ export interface PlannedModule {
 }
 
 export const PLANNED_MODULES: PlannedModule[] = [
-  { key: 'knowledge', label: 'Knowledge base', checkpoint: 'F3' },
   { key: 'extraction', label: 'Document extraction', checkpoint: 'F4' },
   { key: 'assessment', label: 'HEGEA assessment', checkpoint: 'F5' },
   { key: 'submissions', label: 'Submissions & review', checkpoint: 'F6' },

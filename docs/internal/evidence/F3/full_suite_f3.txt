@@ -1,0 +1,62 @@
+# scripts/test.sh all - 2026-12-11T08:03:02Z - HEAD d82a309 + uncommitted F3E frontend
+All checks passed!
+........................................................................ [ 65%]
+......................................                                   [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.10/site-packages/fastapi/telemetry/_api.py:10
+  /home/user/EthicLens/backend/.venv/lib/python3.10/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+110 passed, 1 warning in 0.78s
+........................................................................ [ 60%]
+...............................................                          [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.10/site-packages/fastapi/telemetry/_api.py:10
+  /home/user/EthicLens/backend/.venv/lib/python3.10/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+119 passed, 1 warning in 95.89s (0:01:35)
+
+ RUN  v5.1.2 /home/user/EthicLens/frontend
+
+
+ Test Files  3 passed (3)
+      Tests  25 passed (25)
+   Start at  13:34:44
+   Duration  580ms (environment 48%, tests 32%, import 8%, setup 7%, transform 5%, worker 1%)
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 43 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.99 kB │ gzip:  0.51 kB
+dist/assets/index-DvPFLJHu.css   23.84 kB │ gzip:  5.52 kB
+dist/assets/index-CMHXaj_H.js   317.85 kB │ gzip: 93.33 kB
+
+✓ built in 98ms
+
+Running 15 tests using 1 worker
+
+  ✓   1 [chromium] › e2e/f2-access.spec.ts:7:1 › researcher signs in without MFA, sees only own study summary, signs out (591ms)
+  ✓   2 [chromium] › e2e/f2-access.spec.ts:26:1 › assigned reviewer reads confidential material; recused member cannot (967ms)
+  ✓   3 [chromium] › e2e/f2-access.spec.ts:43:1 › institution admin invites a staff member: Mailpit activation, MFA enrolment, recovery codes (1.4s)
+  ✓   4 [chromium] › e2e/f2-access.spec.ts:94:1 › password recovery via Mailpit revokes the old password (628ms)
+  ✓   5 [chromium] › e2e/f2-access.spec.ts:116:1 › expired or removed session returns to sign-in with an explanation (404ms)
+  ✓   6 [chromium] › e2e/f2-access.spec.ts:125:1 › platform administrator sees platform tools but no committee records (495ms)
+  ✓   7 [chromium] › e2e/f3-knowledge.spec.ts:8:1 › institution staff member searches the guidelines, sees exact locations and verifies a quotation (761ms)
+  ✓   8 [chromium] › e2e/f3-knowledge.spec.ts:29:1 › source detail shows provenance, coverage warnings and a verified original download (592ms)
+  ✓   9 [chromium] › e2e/f3-knowledge.spec.ts:45:1 › requirement baseline is available to EC office holders but not to researchers (970ms)
+  ✓  10 [chromium] › e2e/smoke.spec.ts:7:1 › landing page loads (152ms)
+  ✓  11 [chromium] › e2e/smoke.spec.ts:15:1 › dashboard shows live component status from the backend (338ms)
+  ✓  12 [chromium] › e2e/smoke.spec.ts:28:1 › planned modules are shown as unavailable, not implemented (164ms)
+  ✓  13 [chromium] › e2e/smoke.spec.ts:39:1 › AI-degraded readiness is displayed without breaking the UI (381ms)
+  ✓  14 [chromium] › e2e/smoke.spec.ts:54:1 › backend unreachable shows an explicit error state (166ms)
+  ✓  15 [chromium] › e2e/smoke.spec.ts:60:1 › dashboard is usable on a mobile viewport (183ms)
+
+  15 passed (9.6s)
+[ethiclens] suite 'all' passed
+wall=113.88 s
+exit=0

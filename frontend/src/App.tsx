@@ -5,6 +5,7 @@ import { navigate, useHashRoute, type HashRoute } from './hooks/useHashRoute'
 import { useSystemStatus } from './hooks/useSystemStatus'
 import { AppShell } from './pages/app/AppShell'
 import { Appointments, Audit, Committees, Members, Roles } from './pages/app/Institution'
+import { KnowledgeJobs, KnowledgeRequirement, KnowledgeRequirements, KnowledgeSearch, KnowledgeSource, KnowledgeSources, KnowledgeVersion } from './pages/app/Knowledge'
 import { Overview } from './pages/app/Overview'
 import { Accounts, Diagnostics, Institutions, SecurityLog } from './pages/app/Platform'
 import { Profile } from './pages/app/Profile'
@@ -53,6 +54,14 @@ function AppPage({ route }: { route: HashRoute }) {
     if (c === 'audit') return <Audit id={b} />
   }
   if (a === 'c' && b) return <Appointments committeeId={b} />
+  if (a === 'kb') {
+    const cur = route.path
+    if (!b) return <KnowledgeSearch current={cur} />
+    if (b === 'sources') return c ? <KnowledgeSource id={c} current={cur} /> : <KnowledgeSources current={cur} />
+    if (b === 'versions' && c) return <KnowledgeVersion id={c} current={cur} />
+    if (b === 'requirements') return c ? <KnowledgeRequirement reqId={c} current={cur} /> : <KnowledgeRequirements current={cur} />
+    if (b === 'jobs') return <KnowledgeJobs current={cur} />
+  }
   if (a === 'platform') {
     if (b === 'institutions') return <Institutions />
     if (b === 'accounts') return <Accounts />

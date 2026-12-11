@@ -24,6 +24,16 @@ export function navFor(s: SessionSummary): { section: string; items: NavItem[] }
       ],
     },
   ]
+  const allPerms = new Set([...s.platform.permissions, ...s.institutions.flatMap((i) => i.permissions)])
+  if (allPerms.has('kb.source.read')) {
+    const kb: NavItem[] = [{ href: '#/app/kb', label: 'Search', testId: 'nav-kb-search' }]
+    kb.push({ href: '#/app/kb/sources', label: 'Sources', testId: 'nav-kb-sources' })
+    if (allPerms.has('kb.requirement.read'))
+      kb.push({ href: '#/app/kb/requirements', label: 'Requirement baseline', testId: 'nav-kb-requirements' })
+    if (allPerms.has('kb.global.manage') || allPerms.has('kb.institution.manage'))
+      kb.push({ href: '#/app/kb/jobs', label: 'Ingestion', testId: 'nav-kb-jobs' })
+    sections.push({ section: 'Knowledge base', items: kb })
+  }
   for (const inst of s.institutions) {
     const p = new Set(inst.permissions)
     const items: NavItem[] = []

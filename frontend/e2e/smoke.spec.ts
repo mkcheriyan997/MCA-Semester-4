@@ -27,11 +27,13 @@ test('dashboard shows live component status from the backend', async ({ page }) 
 
 test('planned modules are shown as unavailable, not implemented', async ({ page }) => {
   await page.goto('/#/dashboard')
-  for (const key of ['knowledge', 'extraction', 'assessment', 'submissions', 'workflows']) {
+  for (const key of ['extraction', 'assessment', 'submissions', 'workflows']) {
     const item = page.getByTestId(`nav-${key}`)
     await expect(item).toBeDisabled()
     await expect(item).toContainText('Planned')
   }
+  // F3: the knowledge base is implemented (authenticated workspace), no longer a planned placeholder
+  await expect(page.getByTestId('nav-knowledge')).toHaveCount(0)
 })
 
 test('AI-degraded readiness is displayed without breaking the UI', async ({ page }) => {
