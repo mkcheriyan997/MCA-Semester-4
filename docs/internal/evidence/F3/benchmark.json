@@ -1,0 +1,4469 @@
+{
+ "benchmark": "EthicLens F3 retrieval-development benchmark",
+ "fixture_version": "f3-retrieval-1",
+ "nature": "Development retrieval test over the ingested official corpus. NOT the independent HEGEA ethical-assessment benchmark; measures whether the right source passages are retrieved, not whether any ethical conclusion is correct.",
+ "machine": {
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "cpus": 28,
+  "embedding_threads": 4
+ },
+ "config": {
+  "rrf_k": 60,
+  "candidate_k": 50,
+  "result_limit": 10,
+  "weak_similarity_configured": 0.6,
+  "vector_search": "exact (sequential scan, cosine)"
+ },
+ "memory_mb": {
+  "rss_start": 76.1,
+  "rss_after_model_load": 564.7,
+  "rss_after_queries": 587.9,
+  "rss_end": 879.4,
+  "peak_rss": 1080.1
+ },
+ "expected_passages": {
+  "Q01": [
+   [
+    {
+     "passage_uid": "3a0a6805e3a49321c6628c67386ca485",
+     "clause_ref": "Box 5.1",
+     "pdf_page": 65,
+     "printed_page": "50",
+     "docx_location": null
+    }
+   ],
+   [
+    {
+     "passage_uid": "20e66774152c9533fa51c85471d17e2b",
+     "clause_ref": "5.2.4",
+     "pdf_page": 66,
+     "printed_page": "51",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q02": [
+   [
+    {
+     "passage_uid": "0f6786b2b55b011b474f584a7e5759d5",
+     "clause_ref": "5.5",
+     "pdf_page": 68,
+     "printed_page": "53",
+     "docx_location": null
+    }
+   ],
+   [
+    {
+     "passage_uid": "c223edd6551e766dc44412064c1c40b8",
+     "clause_ref": "5.5.2",
+     "pdf_page": 68,
+     "printed_page": "53",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q03": [
+   [
+    {
+     "passage_uid": "c8c1514147cb42f9506f177c182e78fe",
+     "clause_ref": "2.2.2",
+     "pdf_page": 22,
+     "printed_page": "7",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q04": [
+   [
+    {
+     "passage_uid": "0b0dc1eea21b625009e663c37cd1e73f",
+     "clause_ref": "Box 5.2",
+     "pdf_page": 69,
+     "printed_page": "54",
+     "docx_location": null
+    }
+   ],
+   [
+    {
+     "passage_uid": "2b8bdbd9eff55abf54f0971026a494c6",
+     "clause_ref": "5.7",
+     "pdf_page": 68,
+     "printed_page": "53",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q05": [
+   [
+    {
+     "passage_uid": "e3555ebe83be62c4fe56e2cf15ba9e5b",
+     "clause_ref": "Box 8.3",
+     "pdf_page": 117,
+     "printed_page": "102",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q06": [
+   [
+    {
+     "passage_uid": "162a6cb02eda8a055e677384c5893b0d",
+     "clause_ref": "2.2.3",
+     "pdf_page": 22,
+     "printed_page": "7",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q07": [
+   [
+    {
+     "passage_uid": "6c62f6db23def2e0936f8e9804cae9cd",
+     "clause_ref": "Table 2.1",
+     "pdf_page": 21,
+     "printed_page": "6",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q08": [
+   [
+    {
+     "passage_uid": "83c891a9895fb354b44bd4f90cf7758b",
+     "clause_ref": "Table 4.2",
+     "pdf_page": 51,
+     "printed_page": "36",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q09": [
+   [
+    {
+     "passage_uid": "53a27f17ce43aa05a8462de4944bc552",
+     "clause_ref": "4.8.3",
+     "pdf_page": 52,
+     "printed_page": "37",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q10": [
+   [
+    {
+     "passage_uid": "a523f4a800936c9d8d6639a9af159599",
+     "clause_ref": "Box 6.2",
+     "pdf_page": 72,
+     "printed_page": "57",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q11": [
+   [
+    {
+     "passage_uid": "4b6df21bffafd00c83c5801d6d5fb2f2",
+     "clause_ref": "6.5.4",
+     "pdf_page": 76,
+     "printed_page": "61",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q12": [
+   [
+    {
+     "passage_uid": "39361748183219fb2e340ff96330f377",
+     "clause_ref": "Box 6.4",
+     "pdf_page": 77,
+     "printed_page": "62",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q13": [
+   [
+    {
+     "passage_uid": "8c049960baf7a038b48fe94f739d0349",
+     "clause_ref": "6.2",
+     "pdf_page": 72,
+     "printed_page": "57",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q14": [
+   [
+    {
+     "passage_uid": "315e622a7c1482e4525df52a5fa933f1",
+     "clause_ref": "2.3",
+     "pdf_page": 22,
+     "printed_page": "7",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q15": [
+   [
+    {
+     "passage_uid": "85fb2ad4d2424cec40717c69407df931",
+     "clause_ref": "10.3",
+     "pdf_page": 128,
+     "printed_page": "113",
+     "docx_location": null
+    }
+   ],
+   [
+    {
+     "passage_uid": "6cc507063d5cbf80d0777ee96673ce8e",
+     "clause_ref": "10.3.2",
+     "pdf_page": 128,
+     "printed_page": "113",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q16": [
+   [
+    {
+     "passage_uid": "13cfd185d6296b9c04c8cbdf90492b97",
+     "clause_ref": "2.3.5",
+     "pdf_page": 22,
+     "printed_page": "7",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q17": [
+   [
+    {
+     "passage_uid": "599b1fad109bce73db3c005929dbaec9",
+     "clause_ref": "8.3",
+     "pdf_page": 115,
+     "printed_page": "100",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q18": [
+   [
+    {
+     "passage_uid": "9824382a30fad31f33a20420f5c9461a",
+     "clause_ref": "11.4.1",
+     "pdf_page": 147,
+     "printed_page": "132",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q19": [
+   [
+    {
+     "passage_uid": "8360739b2d4f5897ae89f7db5920a6cd",
+     "clause_ref": "11.0",
+     "pdf_page": 142,
+     "printed_page": "127",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q20": [
+   [
+    {
+     "passage_uid": "8360739b2d4f5897ae89f7db5920a6cd",
+     "clause_ref": "11.0",
+     "pdf_page": 142,
+     "printed_page": "127",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q21": [
+   [
+    {
+     "passage_uid": "8682bad480cf6da1df1fef3625965bd3",
+     "clause_ref": "Box 9.3",
+     "pdf_page": 121,
+     "printed_page": "106",
+     "docx_location": null
+    }
+   ],
+   [
+    {
+     "passage_uid": "3d4215f7af7c755fae29574004e76c44",
+     "clause_ref": "9.2.2",
+     "pdf_page": 121,
+     "printed_page": "106",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q22": [
+   [
+    {
+     "passage_uid": "39b62dac88e31058f41e16d00135ae47",
+     "clause_ref": null,
+     "pdf_page": null,
+     "printed_page": null,
+     "docx_location": "table 3, row 1"
+    }
+   ],
+   [
+    {
+     "passage_uid": "06c84cb6e4e66676f87dfd0e873ddc0d",
+     "clause_ref": null,
+     "pdf_page": 1,
+     "printed_page": null,
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q23": [
+   [
+    {
+     "passage_uid": "7647adc7504a1593981bdda6924ccb56",
+     "clause_ref": "3.7",
+     "pdf_page": 35,
+     "printed_page": "20",
+     "docx_location": null
+    }
+   ],
+   [
+    {
+     "passage_uid": "7bb77fe91f78fe891f8282d85d8e03d7",
+     "clause_ref": "3.4.4",
+     "pdf_page": 33,
+     "printed_page": "18",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q24": [
+   [
+    {
+     "passage_uid": "96819cf51e8a45ae8dc49b7ef1af2deb",
+     "clause_ref": "7.3.1",
+     "pdf_page": 91,
+     "printed_page": "76",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q25": [
+   [
+    {
+     "passage_uid": "44953242585adeb0f1f3d6d7e0191ec7",
+     "clause_ref": "2.6.2",
+     "pdf_page": 24,
+     "printed_page": "9",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q26": [
+   [
+    {
+     "passage_uid": "2de3d7707f70bfae4fd97e4625392a56",
+     "clause_ref": "4.7.1",
+     "pdf_page": 48,
+     "printed_page": "33",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q27": [
+   [
+    {
+     "passage_uid": "d6100da282b9e0151db0daf1f819ec7b",
+     "clause_ref": "Box 4.2",
+     "pdf_page": 45,
+     "printed_page": "30",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q28": [
+   [
+    {
+     "passage_uid": "0ed1ec878384b638c0fcc10e9ba62f9a",
+     "clause_ref": "4.1.5",
+     "pdf_page": 41,
+     "printed_page": "26",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q29": [
+   [
+    {
+     "passage_uid": "e7f94544cdbf21d6604b1d458ea0c27f",
+     "clause_ref": "4.6.2",
+     "pdf_page": 48,
+     "printed_page": "33",
+     "docx_location": null
+    }
+   ],
+   [
+    {
+     "passage_uid": "06bc7b8848838fdfe7f96ade26136d40",
+     "clause_ref": "4.6.3",
+     "pdf_page": 48,
+     "printed_page": "33",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q30": [
+   [
+    {
+     "passage_uid": "47fde20eda7a3790a4b20e5126bc2390",
+     "clause_ref": "4.10.2",
+     "pdf_page": 59,
+     "printed_page": "44",
+     "docx_location": null
+    }
+   ],
+   [
+    {
+     "passage_uid": "b91926408fffe7811ac3d4822fdfe932",
+     "clause_ref": "4.2.3",
+     "pdf_page": 41,
+     "printed_page": "26",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q31": [],
+  "Q32": [
+   [
+    {
+     "passage_uid": "8e290540a1948ec88ebaa5106977c714",
+     "clause_ref": "Table 4.1",
+     "pdf_page": 45,
+     "printed_page": "30",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q33": [
+   [
+    {
+     "passage_uid": "8076cddf2fb85a55625e50e4a7a65b28",
+     "clause_ref": null,
+     "pdf_page": 1,
+     "printed_page": null,
+     "docx_location": null
+    }
+   ],
+   [
+    {
+     "passage_uid": "9e7034880cd1462720b9ef1175ebaaf5",
+     "clause_ref": null,
+     "pdf_page": null,
+     "printed_page": null,
+     "docx_location": "table 1, row 1"
+    }
+   ]
+  ],
+  "Q34": [
+   [
+    {
+     "passage_uid": "b83efc41d762e35080cec6ac01fb675f",
+     "clause_ref": "Box 4.4",
+     "pdf_page": 49,
+     "printed_page": "34",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q35": [
+   [
+    {
+     "passage_uid": "b0c077a360dc9cbad40437f85758b6d1",
+     "clause_ref": "6",
+     "pdf_page": null,
+     "printed_page": null,
+     "docx_location": "footnote 6"
+    }
+   ],
+   [
+    {
+     "passage_uid": "a3d5163e3aa0f2a8a5f235e5aa9ce7e1",
+     "clause_ref": null,
+     "pdf_page": 4,
+     "printed_page": null,
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q36": [
+   [
+    {
+     "passage_uid": "0b0dc1eea21b625009e663c37cd1e73f",
+     "clause_ref": "Box 5.2",
+     "pdf_page": 69,
+     "printed_page": "54",
+     "docx_location": null
+    }
+   ]
+  ],
+  "Q37": [],
+  "Q38": [],
+  "Q39": [],
+  "Q40": []
+ },
+ "cold_start_ms": {
+  "embedding_model_load_and_first_query": 1989.5,
+  "bm25_index_build": 39.8
+ },
+ "summary": {
+  "questions": 40,
+  "answerable": 35,
+  "no_evidence_or_coverage_gap": 5,
+  "by_mode": {
+   "keyword": {
+    "hit@1": 0.5143,
+    "hit@3": 0.7143,
+    "hit@5": 0.7714,
+    "hit@10": 0.8857,
+    "recall@1": 0.4143,
+    "recall@3": 0.6429,
+    "recall@5": 0.7,
+    "recall@10": 0.8286,
+    "mrr": 0.621,
+    "ndcg@10": 0.6456,
+    "answerable_flagged_insufficient": 0,
+    "no_evidence_correctly_flagged": 3,
+    "latency_ms": {
+     "p50": 8.59,
+     "p95": 9.43,
+     "max": 12.26,
+     "n": 120
+    }
+   },
+   "semantic": {
+    "hit@1": 0.5429,
+    "hit@3": 0.7143,
+    "hit@5": 0.8286,
+    "hit@10": 0.8857,
+    "recall@1": 0.4714,
+    "recall@3": 0.6714,
+    "recall@5": 0.7857,
+    "recall@10": 0.8571,
+    "mrr": 0.656,
+    "ndcg@10": 0.6946,
+    "answerable_flagged_insufficient": 0,
+    "no_evidence_correctly_flagged": 3,
+    "latency_ms": {
+     "p50": 23.22,
+     "p95": 28.75,
+     "max": 32.46,
+     "n": 120
+    }
+   },
+   "hybrid": {
+    "hit@1": 0.6,
+    "hit@3": 0.8,
+    "hit@5": 0.8286,
+    "hit@10": 0.9143,
+    "recall@1": 0.4857,
+    "recall@3": 0.7143,
+    "recall@5": 0.7714,
+    "recall@10": 0.8857,
+    "mrr": 0.7017,
+    "ndcg@10": 0.724,
+    "answerable_flagged_insufficient": 0,
+    "no_evidence_correctly_flagged": 3,
+    "latency_ms": {
+     "p50": 24.53,
+     "p95": 28.26,
+     "max": 30.68,
+     "n": 120
+    }
+   }
+  },
+  "hybrid_hit@5_by_topic": {
+   "informed_consent": 1.0,
+   "consent_waiver": 0.6667,
+   "risk_classification": 1.0,
+   "vulnerable_and_children": 0.75,
+   "confidentiality": 1.0,
+   "retrospective_records": 1.0,
+   "biological_materials_and_teeth": 0.6667,
+   "questionnaire_research": 1.0,
+   "prospective_intervention": 1.0,
+   "ec_responsibilities": 1.0,
+   "multicentre": 1.0,
+   "forms_tables_appendices_footnotes": 0.25,
+   "superseded_or_unverified": 1.0
+  }
+ },
+ "per_question": {
+  "Q01": {
+   "topic": "informed_consent",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "5.2.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 66
+     },
+     {
+      "clause_ref": "5.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 67
+     },
+     {
+      "clause_ref": "11.5.5",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 150
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 0.6131471927654584,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 0.5,
+    "hit@5": 1.0,
+    "recall@5": 0.5,
+    "hit@10": 1.0,
+    "recall@10": 0.5
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "5.2.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 66
+     },
+     {
+      "clause_ref": "Box 5.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 65
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-31",
+      "pdf_page": 4
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "5.2.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 66
+     },
+     {
+      "clause_ref": "5.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 67
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-31",
+      "pdf_page": 4
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 0.7977228895450266,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 0.5,
+    "hit@5": 1.0,
+    "recall@5": 0.5,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q02": {
+   "topic": "informed_consent",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "5.5.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 68
+     },
+     {
+      "clause_ref": "5.5",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 68
+     },
+     {
+      "clause_ref": "5.5.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 68
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "5.5.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 68
+     },
+     {
+      "clause_ref": "5.5.6",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 68
+     },
+     {
+      "clause_ref": "5.5",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 68
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 0.9197207891481876,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "5.5.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 68
+     },
+     {
+      "clause_ref": "5.5",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 68
+     },
+     {
+      "clause_ref": "5.5.6",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 68
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q03": {
+   "topic": "informed_consent",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "2.2.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 22
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "Table 4.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 56
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "2.2.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 22
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "Table 4.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 56
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "2.2.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 22
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "Table 4.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 56
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q04": {
+   "topic": "consent_waiver",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "8.4.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 116
+     },
+     {
+      "clause_ref": "Box 5.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 69
+     },
+     {
+      "clause_ref": "2.2.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 22
+     }
+    ],
+    "first_relevant_rank": 2,
+    "mrr": 0.5,
+    "ndcg@10": 0.6509209298071326,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 0.5,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-04",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "Box 5.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 69
+     },
+     {
+      "clause_ref": "5.7",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 68
+     }
+    ],
+    "first_relevant_rank": 2,
+    "mrr": 0.5,
+    "ndcg@10": 0.6934264036172708,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "Box 5.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 69
+     },
+     {
+      "clause_ref": "5.7",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 68
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-04",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q05": {
+   "topic": "consent_waiver",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "Box 8.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 117
+     },
+     {
+      "clause_ref": "8.4.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 116
+     },
+     {
+      "clause_ref": "Box 5.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 69
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "Box 8.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 117
+     },
+     {
+      "clause_ref": "8.4.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 116
+     },
+     {
+      "clause_ref": "Box 5.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 69
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "Box 8.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 117
+     },
+     {
+      "clause_ref": "Box 5.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 69
+     },
+     {
+      "clause_ref": "8.4.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 116
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q06": {
+   "topic": "consent_waiver",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "10.4.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 129
+     }
+    ],
+    "first_relevant_rank": 7,
+    "mrr": 0.14285714285714285,
+    "ndcg@10": 0.3333333333333333,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "5.3.8",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 66
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": null,
+    "mrr": 0.0,
+    "ndcg@10": 0.0,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 0.0,
+    "recall@10": 0.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "5.3.8",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 66
+     }
+    ],
+    "first_relevant_rank": 9,
+    "mrr": 0.1111111111111111,
+    "ndcg@10": 0.3010299956639812,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q07": {
+   "topic": "risk_classification",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-01",
+      "pdf_page": 4
+     },
+     {
+      "clause_ref": null,
+      "document_key": "local:ICMR-COMMON-FORMS:bundle:FullPDF",
+      "pdf_page": 4
+     }
+    ],
+    "first_relevant_rank": 4,
+    "mrr": 0.25,
+    "ndcg@10": 0.43067655807339306,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "Table 2.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 21
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-04",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "Table 2.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 21
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-01",
+      "pdf_page": 4
+     }
+    ],
+    "first_relevant_rank": 2,
+    "mrr": 0.5,
+    "ndcg@10": 0.6309297535714575,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q08": {
+   "topic": "risk_classification",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-06",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "4.8.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 52
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 7,
+    "mrr": 0.14285714285714285,
+    "ndcg@10": 0.3333333333333333,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.8.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 52
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-05",
+      "pdf_page": 1
+     },
+     {
+      "clause_ref": "4.0",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 40
+     }
+    ],
+    "first_relevant_rank": 4,
+    "mrr": 0.25,
+    "ndcg@10": 0.43067655807339306,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-06",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "Table 4.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 51
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-05",
+      "pdf_page": 1
+     }
+    ],
+    "first_relevant_rank": 2,
+    "mrr": 0.5,
+    "ndcg@10": 0.6309297535714575,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q09": {
+   "topic": "risk_classification",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.8.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 52
+     },
+     {
+      "clause_ref": "4.2.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 41
+     },
+     {
+      "clause_ref": "4.9.12",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 57
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.8.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 52
+     },
+     {
+      "clause_ref": "4.9.11",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 57
+     },
+     {
+      "clause_ref": "4.9.13",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 57
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.8.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 52
+     },
+     {
+      "clause_ref": "4.9.11",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 57
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-05",
+      "pdf_page": 1
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q10": {
+   "topic": "vulnerable_and_children",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "6.1.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 71
+     },
+     {
+      "clause_ref": "2.9.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 26
+     },
+     {
+      "clause_ref": "6.11",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 83
+     }
+    ],
+    "first_relevant_rank": null,
+    "mrr": 0.0,
+    "ndcg@10": 0.0,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 0.0,
+    "recall@10": 0.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "2.9.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 26
+     },
+     {
+      "clause_ref": "6.11",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 83
+     },
+     {
+      "clause_ref": "6.1.6",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 72
+     }
+    ],
+    "first_relevant_rank": 8,
+    "mrr": 0.125,
+    "ndcg@10": 0.31546487678572877,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "2.9.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 26
+     },
+     {
+      "clause_ref": "6.11",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 83
+     },
+     {
+      "clause_ref": "6.1.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 71
+     }
+    ],
+    "first_relevant_rank": null,
+    "mrr": 0.0,
+    "ndcg@10": 0.0,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 0.0,
+    "recall@10": 0.0
+   }
+  },
+  "Q11": {
+   "topic": "vulnerable_and_children",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "6.5.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 76
+     },
+     {
+      "clause_ref": "Box 6.6",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 79
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "6.5.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 76
+     },
+     {
+      "clause_ref": "Box 6.6",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 79
+     },
+     {
+      "clause_ref": "Box 6.5",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 78
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "6.5.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 76
+     },
+     {
+      "clause_ref": "Box 6.6",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 79
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q12": {
+   "topic": "vulnerable_and_children",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "Box 6.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 77
+     },
+     {
+      "clause_ref": "6.5",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 76
+     },
+     {
+      "clause_ref": "7.10.6",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 96
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "Box 6.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 77
+     },
+     {
+      "clause_ref": "6.5",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 76
+     },
+     {
+      "clause_ref": "6.5.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 76
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "Box 6.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 77
+     },
+     {
+      "clause_ref": "6.5",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 76
+     },
+     {
+      "clause_ref": "6.5.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 76
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q13": {
+   "topic": "vulnerable_and_children",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "6.11",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 83
+     },
+     {
+      "clause_ref": "6.2.10",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 73
+     },
+     {
+      "clause_ref": "6.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 72
+     }
+    ],
+    "first_relevant_rank": 3,
+    "mrr": 0.3333333333333333,
+    "ndcg@10": 0.5,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "6.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 72
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-31",
+      "pdf_page": 2
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "6.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 72
+     },
+     {
+      "clause_ref": "6.2.10",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 73
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q14": {
+   "topic": "confidentiality",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "2.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 22
+     },
+     {
+      "clause_ref": "2.3.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 22
+     },
+     {
+      "clause_ref": "2.3.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 22
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "2.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 22
+     },
+     {
+      "clause_ref": "9.2.7",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 124
+     },
+     {
+      "clause_ref": "7.1.5",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 85
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "2.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 22
+     },
+     {
+      "clause_ref": "2.3.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 22
+     },
+     {
+      "clause_ref": "2.3.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 22
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q15": {
+   "topic": "confidentiality",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "10.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 128
+     },
+     {
+      "clause_ref": "10.3.8",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 129
+     },
+     {
+      "clause_ref": "4.7.9",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 48
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 0.7977228895450266,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 0.5,
+    "hit@5": 1.0,
+    "recall@5": 0.5,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "10.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 128
+     },
+     {
+      "clause_ref": "10.3.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 129
+     },
+     {
+      "clause_ref": "10.1.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 127
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 0.7903864795495061,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 0.5,
+    "hit@5": 1.0,
+    "recall@5": 0.5,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "10.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 128
+     },
+     {
+      "clause_ref": "10.3.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 128
+     },
+     {
+      "clause_ref": "10.1.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 127
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 0.8175295903539445,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 0.5,
+    "hit@5": 1.0,
+    "recall@5": 0.5,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q16": {
+   "topic": "retrospective_records",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "local:ICMR-COMMON-FORMS:bundle:FullPDF",
+      "pdf_page": 6
+     },
+     {
+      "clause_ref": "2.3.5",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 22
+     }
+    ],
+    "first_relevant_rank": 3,
+    "mrr": 0.3333333333333333,
+    "ndcg@10": 0.5,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "local:ICMR-COMMON-FORMS:bundle:FullPDF",
+      "pdf_page": 6
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 5,
+    "mrr": 0.2,
+    "ndcg@10": 0.38685280723454163,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "local:ICMR-COMMON-FORMS:bundle:FullPDF",
+      "pdf_page": 6
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "2.3.5",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 22
+     }
+    ],
+    "first_relevant_rank": 3,
+    "mrr": 0.3333333333333333,
+    "ndcg@10": 0.5,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q17": {
+   "topic": "retrospective_records",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "8.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 115
+     },
+     {
+      "clause_ref": "Box 8.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 117
+     },
+     {
+      "clause_ref": "8.4.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 116
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "8.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 115
+     },
+     {
+      "clause_ref": "3.3.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 31
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "8.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 115
+     },
+     {
+      "clause_ref": "3.3.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 31
+     },
+     {
+      "clause_ref": "11.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 147
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q18": {
+   "topic": "biological_materials_and_teeth",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "11.4.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 147
+     },
+     {
+      "clause_ref": "10.3.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 128
+     },
+     {
+      "clause_ref": "Box 11.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 145
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "11.4.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 147
+     },
+     {
+      "clause_ref": "11.2.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 144
+     },
+     {
+      "clause_ref": "11.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 142
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "11.4.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 147
+     },
+     {
+      "clause_ref": "11.4.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 147
+     },
+     {
+      "clause_ref": "11.3.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 145
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q19": {
+   "topic": "biological_materials_and_teeth",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "11.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 143
+     },
+     {
+      "clause_ref": "11.4.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 147
+     },
+     {
+      "clause_ref": "11.5.5",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 150
+     }
+    ],
+    "first_relevant_rank": 6,
+    "mrr": 0.16666666666666666,
+    "ndcg@10": 0.3562071871080222,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "11.0",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 142
+     },
+     {
+      "clause_ref": "11.4.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 147
+     },
+     {
+      "clause_ref": "11.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 143
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "11.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 143
+     },
+     {
+      "clause_ref": "11.4.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 147
+     },
+     {
+      "clause_ref": "11.0",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 142
+     }
+    ],
+    "first_relevant_rank": 3,
+    "mrr": 0.3333333333333333,
+    "ndcg@10": 0.5,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q20": {
+   "topic": "biological_materials_and_teeth",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "12.5.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 155
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-01",
+      "pdf_page": 7
+     }
+    ],
+    "first_relevant_rank": null,
+    "mrr": 0.0,
+    "ndcg@10": 0.0,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 0.0,
+    "recall@10": 0.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "Table 4.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 53
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-30",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "4.0",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 40
+     }
+    ],
+    "first_relevant_rank": null,
+    "mrr": 0.0,
+    "ndcg@10": 0.0,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 0.0,
+    "recall@10": 0.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "local:ICMR-COMMON-FORMS:bundle:FullPDF",
+      "pdf_page": 9
+     },
+     {
+      "clause_ref": null,
+      "document_key": "SRC-031:operational-guidelines-2026:pdf",
+      "pdf_page": 13
+     }
+    ],
+    "first_relevant_rank": null,
+    "mrr": 0.0,
+    "ndcg@10": 0.0,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 0.0,
+    "recall@10": 0.0
+   }
+  },
+  "Q21": {
+   "topic": "questionnaire_research",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "9.2.10",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 125
+     },
+     {
+      "clause_ref": "Box 8.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 110
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-24",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 5,
+    "mrr": 0.2,
+    "ndcg@10": 0.23719771276929622,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 1.0,
+    "recall@5": 0.5,
+    "hit@10": 1.0,
+    "recall@10": 0.5
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "Table 4.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 53
+     },
+     {
+      "clause_ref": "Box 9.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 121
+     },
+     {
+      "clause_ref": "9.2.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 121
+     }
+    ],
+    "first_relevant_rank": 2,
+    "mrr": 0.5,
+    "ndcg@10": 0.6934264036172708,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "Box 9.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 121
+     },
+     {
+      "clause_ref": "Box 9.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 120
+     },
+     {
+      "clause_ref": "9.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 119
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 0.8772153153380493,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 0.5,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q22": {
+   "topic": "questionnaire_research",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-23",
+      "pdf_page": 1
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-24",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "local:ICMR-COMMON-FORMS:bundle:FullPDF",
+      "pdf_page": 29
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-23",
+      "pdf_page": 1
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-24",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "9.0",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 119
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-23",
+      "pdf_page": 1
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-24",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "local:ICMR-COMMON-FORMS:bundle:FullPDF",
+      "pdf_page": 29
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q23": {
+   "topic": "prospective_intervention",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "7.1.10",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 85
+     },
+     {
+      "clause_ref": "3.7",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 35
+     },
+     {
+      "clause_ref": "7.9.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 96
+     }
+    ],
+    "first_relevant_rank": 2,
+    "mrr": 0.5,
+    "ndcg@10": 0.5912352048230277,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 0.5,
+    "hit@5": 1.0,
+    "recall@5": 0.5,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "7.1.10",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 85
+     },
+     {
+      "clause_ref": "3.7",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 35
+     },
+     {
+      "clause_ref": "3.7.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 36
+     }
+    ],
+    "first_relevant_rank": 2,
+    "mrr": 0.5,
+    "ndcg@10": 0.38685280723454163,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 0.5,
+    "hit@5": 1.0,
+    "recall@5": 0.5,
+    "hit@10": 1.0,
+    "recall@10": 0.5
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "7.1.10",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 85
+     },
+     {
+      "clause_ref": "3.7",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 35
+     },
+     {
+      "clause_ref": "28",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 159
+     }
+    ],
+    "first_relevant_rank": 2,
+    "mrr": 0.5,
+    "ndcg@10": 0.5714285040141098,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 0.5,
+    "hit@5": 1.0,
+    "recall@5": 0.5,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q24": {
+   "topic": "prospective_intervention",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "7.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 90
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-18",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "7.3.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 91
+     }
+    ],
+    "first_relevant_rank": 3,
+    "mrr": 0.3333333333333333,
+    "ndcg@10": 0.5,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "7.3.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 91
+     },
+     {
+      "clause_ref": "7.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 90
+     },
+     {
+      "clause_ref": "11.3.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 145
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "7.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 90
+     },
+     {
+      "clause_ref": "7.3.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 91
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-26",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 2,
+    "mrr": 0.5,
+    "ndcg@10": 0.6309297535714575,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q25": {
+   "topic": "prospective_intervention",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "7",
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 172
+     },
+     {
+      "clause_ref": "2.6.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 24
+     }
+    ],
+    "first_relevant_rank": 3,
+    "mrr": 0.3333333333333333,
+    "ndcg@10": 0.5,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "2.6.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 24
+     },
+     {
+      "clause_ref": null,
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 172
+     },
+     {
+      "clause_ref": "2.6",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 23
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "2.6.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 24
+     },
+     {
+      "clause_ref": null,
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 172
+     },
+     {
+      "clause_ref": "7",
+      "document_key": "FSF-02",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q26": {
+   "topic": "ec_responsibilities",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.7.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 48
+     },
+     {
+      "clause_ref": "4.3.8",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 46
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "4.7.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 48
+     },
+     {
+      "clause_ref": "4.7.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 48
+     }
+    ],
+    "first_relevant_rank": 2,
+    "mrr": 0.5,
+    "ndcg@10": 0.6309297535714575,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.7.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 48
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "4.3.8",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 46
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q27": {
+   "topic": "ec_responsibilities",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.9.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 56
+     },
+     {
+      "clause_ref": "4.9.5",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 56
+     },
+     {
+      "clause_ref": "Box 4.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 45
+     }
+    ],
+    "first_relevant_rank": 3,
+    "mrr": 0.3333333333333333,
+    "ndcg@10": 0.5,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.9.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 56
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "4.9",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 56
+     }
+    ],
+    "first_relevant_rank": 5,
+    "mrr": 0.2,
+    "ndcg@10": 0.38685280723454163,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.9.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 56
+     },
+     {
+      "clause_ref": "4.9.5",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 56
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 4,
+    "mrr": 0.25,
+    "ndcg@10": 0.43067655807339306,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q28": {
+   "topic": "ec_responsibilities",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.1.5",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 41
+     },
+     {
+      "clause_ref": "3.7.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 36
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "4.15.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 63
+     },
+     {
+      "clause_ref": "4.1.5",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 41
+     }
+    ],
+    "first_relevant_rank": 3,
+    "mrr": 0.3333333333333333,
+    "ndcg@10": 0.5,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.1.5",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 41
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "4.15.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 63
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q29": {
+   "topic": "ec_responsibilities",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.6.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 48
+     },
+     {
+      "clause_ref": "11.6.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 150
+     },
+     {
+      "clause_ref": "Box 4.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 47
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 0.6131471927654584,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 0.5,
+    "hit@5": 1.0,
+    "recall@5": 0.5,
+    "hit@10": 1.0,
+    "recall@10": 0.5
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.6.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 47
+     },
+     {
+      "clause_ref": "4.6",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 47
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 4,
+    "mrr": 0.25,
+    "ndcg@10": 0.2640681225725909,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 1.0,
+    "recall@5": 0.5,
+    "hit@10": 1.0,
+    "recall@10": 0.5
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.6.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 48
+     },
+     {
+      "clause_ref": "Box 4.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 47
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-28",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 0.6131471927654584,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 0.5,
+    "hit@5": 1.0,
+    "recall@5": 0.5,
+    "hit@10": 1.0,
+    "recall@10": 0.5
+   }
+  },
+  "Q30": {
+   "topic": "multicentre",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.2.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 41
+     },
+     {
+      "clause_ref": "4.10.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 58
+     },
+     {
+      "clause_ref": "4.10.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 59
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 0.9197207891481876,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.10",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 58
+     },
+     {
+      "clause_ref": "4.10.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 59
+     },
+     {
+      "clause_ref": "4.10.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 58
+     }
+    ],
+    "first_relevant_rank": 2,
+    "mrr": 0.5,
+    "ndcg@10": 0.6240505200038379,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 0.5,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.10",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 58
+     },
+     {
+      "clause_ref": "4.10.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 58
+     },
+     {
+      "clause_ref": "4.10.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 59
+     }
+    ],
+    "first_relevant_rank": 3,
+    "mrr": 0.3333333333333333,
+    "ndcg@10": 0.5706417189553201,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 1.0,
+    "recall@3": 0.5,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q31": {
+   "topic": "multicentre",
+   "category": "coverage_gap",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "SRC-031:operational-guidelines-2026:pdf",
+      "pdf_page": 13
+     },
+     {
+      "clause_ref": null,
+      "document_key": "SRC-031:operational-guidelines-2026:pdf",
+      "pdf_page": 5
+     }
+    ]
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "SRC-031:operational-guidelines-2026:pdf",
+      "pdf_page": 5
+     },
+     {
+      "clause_ref": null,
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 163
+     },
+     {
+      "clause_ref": null,
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 175
+     }
+    ]
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "SRC-031:operational-guidelines-2026:pdf",
+      "pdf_page": 5
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "SRC-031:operational-guidelines-2026:pdf",
+      "pdf_page": 13
+     }
+    ]
+   }
+  },
+  "Q32": {
+   "topic": "forms_tables_appendices_footnotes",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.3.8",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 46
+     },
+     {
+      "clause_ref": "Box 4.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 45
+     },
+     {
+      "clause_ref": "4.5.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 47
+     }
+    ],
+    "first_relevant_rank": null,
+    "mrr": 0.0,
+    "ndcg@10": 0.0,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 0.0,
+    "recall@10": 0.0,
+    "manual_verification_flag_shown": false
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.3.8",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 46
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 170
+     }
+    ],
+    "first_relevant_rank": null,
+    "mrr": 0.0,
+    "ndcg@10": 0.0,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 0.0,
+    "recall@10": 0.0,
+    "manual_verification_flag_shown": false
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.3.8",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 46
+     },
+     {
+      "clause_ref": "4.5.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 47
+     },
+     {
+      "clause_ref": "Table 4.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 43
+     }
+    ],
+    "first_relevant_rank": null,
+    "mrr": 0.0,
+    "ndcg@10": 0.0,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 0.0,
+    "recall@10": 0.0,
+    "manual_verification_flag_shown": false
+   }
+  },
+  "Q33": {
+   "topic": "forms_tables_appendices_footnotes",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-20",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-19",
+      "pdf_page": 1
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-14",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-20",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-19",
+      "pdf_page": 1
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-13",
+      "pdf_page": 1
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-20",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-19",
+      "pdf_page": 1
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-14",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q34": {
+   "topic": "forms_tables_appendices_footnotes",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 175
+     },
+     {
+      "clause_ref": "2.8.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 25
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": null,
+    "mrr": 0.0,
+    "ndcg@10": 0.0,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 0.0,
+    "recall@10": 0.0
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "4.8",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 49
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "4.8.12",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 53
+     }
+    ],
+    "first_relevant_rank": 10,
+    "mrr": 0.1,
+    "ndcg@10": 0.2890648263178879,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "4.8.5",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 53
+     },
+     {
+      "clause_ref": "4.9.11",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 57
+     }
+    ],
+    "first_relevant_rank": 10,
+    "mrr": 0.1,
+    "ndcg@10": 0.2890648263178879,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0
+   }
+  },
+  "Q35": {
+   "topic": "forms_tables_appendices_footnotes",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-04",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 6,
+    "mrr": 0.16666666666666666,
+    "ndcg@10": 0.21840743681816419,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 1.0,
+    "recall@10": 0.5
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "2.1.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 20
+     },
+     {
+      "clause_ref": "4.8.12",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 53
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-04",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": null,
+    "mrr": 0.0,
+    "ndcg@10": 0.0,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 0.0,
+    "recall@10": 0.0
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-04",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "local:ICMR-COMMON-FORMS:bundle:FullPDF",
+      "pdf_page": 10
+     }
+    ],
+    "first_relevant_rank": 10,
+    "mrr": 0.1,
+    "ndcg@10": 0.17723928678404774,
+    "hit@1": 0.0,
+    "recall@1": 0.0,
+    "hit@3": 0.0,
+    "recall@3": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "hit@10": 1.0,
+    "recall@10": 0.5
+   }
+  },
+  "Q36": {
+   "topic": "superseded_or_unverified",
+   "category": "answerable",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "Box 5.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 69
+     },
+     {
+      "clause_ref": "8.4.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 116
+     },
+     {
+      "clause_ref": "2.2.3",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 22
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0,
+    "manual_verification_flag_shown": true
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "Box 5.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 69
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-04",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0,
+    "manual_verification_flag_shown": true
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "Box 5.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 69
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-04",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "5.7",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 68
+     }
+    ],
+    "first_relevant_rank": 1,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "hit@1": 1.0,
+    "recall@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0,
+    "manual_verification_flag_shown": true
+   }
+  },
+  "Q37": {
+   "topic": "no_evidence",
+   "category": "no_evidence",
+   "keyword": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "11.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 143
+     },
+     {
+      "clause_ref": "11.7.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 151
+     },
+     {
+      "clause_ref": "11.2.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 144
+     }
+    ]
+   },
+   "semantic": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": "2.3.6",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 22
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-24",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     }
+    ]
+   },
+   "hybrid": {
+    "evidence_state": "candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "2.3.6",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 22
+     },
+     {
+      "clause_ref": "11.7.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 151
+     }
+    ]
+   }
+  },
+  "Q38": {
+   "topic": "no_evidence",
+   "category": "no_evidence",
+   "keyword": {
+    "evidence_state": "weak_candidates",
+    "top": [
+     {
+      "clause_ref": "11.7.2",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 151
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     }
+    ]
+   },
+   "semantic": {
+    "evidence_state": "weak_candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-08",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "local:ICMR-COMMON-FORMS:bundle:FullPDF",
+      "pdf_page": 37
+     }
+    ]
+   },
+   "hybrid": {
+    "evidence_state": "weak_candidates",
+    "top": [
+     {
+      "clause_ref": "2.6.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 24
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-19",
+      "pdf_page": 2
+     },
+     {
+      "clause_ref": null,
+      "document_key": "local:ICMR-COMMON-FORMS:bundle:FullPDF",
+      "pdf_page": 12
+     }
+    ]
+   }
+  },
+  "Q39": {
+   "topic": "no_evidence",
+   "category": "no_evidence",
+   "keyword": {
+    "evidence_state": "weak_candidates",
+    "top": [
+     {
+      "clause_ref": "4.8.11",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 53
+     },
+     {
+      "clause_ref": "4.15.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 63
+     },
+     {
+      "clause_ref": "3.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 28
+     }
+    ]
+   },
+   "semantic": {
+    "evidence_state": "weak_candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-01",
+      "pdf_page": 2
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-02",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-19",
+      "pdf_page": 1
+     }
+    ]
+   },
+   "hybrid": {
+    "evidence_state": "weak_candidates",
+    "top": [
+     {
+      "clause_ref": "4.8.11",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 53
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-01",
+      "pdf_page": 2
+     },
+     {
+      "clause_ref": "4.15.4",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 63
+     }
+    ]
+   }
+  },
+  "Q40": {
+   "topic": "no_evidence",
+   "category": "no_evidence",
+   "keyword": {
+    "evidence_state": "weak_candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "10.3.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 128
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-22",
+      "pdf_page": null
+     }
+    ]
+   },
+   "semantic": {
+    "evidence_state": "weak_candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-16",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "27",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 159
+     }
+    ]
+   },
+   "hybrid": {
+    "evidence_state": "weak_candidates",
+    "top": [
+     {
+      "clause_ref": null,
+      "document_key": "FSF-32",
+      "pdf_page": null
+     },
+     {
+      "clause_ref": "10.3.1",
+      "document_key": "local:ICMR-NEG-2017:pdf",
+      "pdf_page": 128
+     },
+     {
+      "clause_ref": null,
+      "document_key": "FSF-16",
+      "pdf_page": null
+     }
+    ]
+   }
+  }
+ },
+ "weak_similarity_calibration": {
+  "top1_cosine_answerable": [
+   0.7113,
+   0.7152,
+   0.7474,
+   0.7578,
+   0.7651,
+   0.7663,
+   0.7677,
+   0.7688,
+   0.7718,
+   0.7721,
+   0.7832,
+   0.785,
+   0.7869,
+   0.788,
+   0.788,
+   0.7903,
+   0.7912,
+   0.7981,
+   0.8006,
+   0.8066,
+   0.8074,
+   0.811,
+   0.8158,
+   0.8191,
+   0.8201,
+   0.8219,
+   0.8238,
+   0.8348,
+   0.8421,
+   0.864,
+   0.8649,
+   0.8844,
+   0.8868,
+   0.8953,
+   0.9034
+  ],
+  "top1_cosine_no_evidence": [
+   0.5195,
+   0.5481,
+   0.5603,
+   0.6474,
+   0.6842
+  ],
+  "grid": [
+   {
+    "threshold": 0.5,
+    "answerable_kept": 35,
+    "of_answerable": 35,
+    "no_evidence_flagged": 0,
+    "of_no_evidence": 5,
+    "balanced_accuracy": 0.5
+   },
+   {
+    "threshold": 0.55,
+    "answerable_kept": 35,
+    "of_answerable": 35,
+    "no_evidence_flagged": 2,
+    "of_no_evidence": 5,
+    "balanced_accuracy": 0.7
+   },
+   {
+    "threshold": 0.6,
+    "answerable_kept": 35,
+    "of_answerable": 35,
+    "no_evidence_flagged": 3,
+    "of_no_evidence": 5,
+    "balanced_accuracy": 0.8
+   },
+   {
+    "threshold": 0.65,
+    "answerable_kept": 35,
+    "of_answerable": 35,
+    "no_evidence_flagged": 3,
+    "of_no_evidence": 5,
+    "balanced_accuracy": 0.8
+   },
+   {
+    "threshold": 0.7,
+    "answerable_kept": 35,
+    "of_answerable": 35,
+    "no_evidence_flagged": 3,
+    "of_no_evidence": 5,
+    "balanced_accuracy": 0.8
+   },
+   {
+    "threshold": 0.72,
+    "answerable_kept": 35,
+    "of_answerable": 35,
+    "no_evidence_flagged": 3,
+    "of_no_evidence": 5,
+    "balanced_accuracy": 0.8
+   },
+   {
+    "threshold": 0.75,
+    "answerable_kept": 35,
+    "of_answerable": 35,
+    "no_evidence_flagged": 3,
+    "of_no_evidence": 5,
+    "balanced_accuracy": 0.8
+   },
+   {
+    "threshold": 0.78,
+    "answerable_kept": 35,
+    "of_answerable": 35,
+    "no_evidence_flagged": 3,
+    "of_no_evidence": 5,
+    "balanced_accuracy": 0.8
+   },
+   {
+    "threshold": 0.8,
+    "answerable_kept": 35,
+    "of_answerable": 35,
+    "no_evidence_flagged": 3,
+    "of_no_evidence": 5,
+    "balanced_accuracy": 0.8
+   }
+  ],
+  "caveat": "5 no-evidence questions only: a development calibration, not a validated threshold."
+ },
+ "evidence_verification": {
+  "expected_quotes_verified": 46,
+  "expected_quotes_total": 46,
+  "negative_controls_failed_correctly": 135,
+  "negative_controls_total": 135,
+  "result_citations_verified": 105,
+  "result_citations_total": 105,
+  "failures": []
+ },
+ "embedding": {
+  "documents_embedded": 256,
+  "seconds": 5.81,
+  "passages_per_second": 44.1,
+  "query_embedding_ms": {
+   "p50": 6.43,
+   "p95": 7.11
+  },
+  "exact_vector_search_ms": {
+   "p50": 9.38,
+   "p95": 12.41,
+   "vectors": 1856
+  }
+ }
+}

@@ -1,0 +1,1921 @@
+{
+ "delta_records": {
+  "Remaining_Blockers:blocker_open": 24,
+  "Source_Audit_Delta:new_provisional": 22,
+  "Source_Audit_Delta:source_update_proposed": 5
+ },
+ "documents": {
+  "by_acquisition_status": {
+   "acquired": 36,
+   "inaccessible": 1,
+   "metadata_only": 1
+  },
+  "not_acquired": [
+   {
+    "document_key": "SRC-031:faq:pdf",
+    "note": "Register records access (15 pp.) but the original file is not in the starter package and was not acquired in F3 (outside the mandatory core collection).",
+    "status": "metadata_only"
+   },
+   {
+    "document_key": "local:ICMR-COMMON-FORMS:icmr-combined-pdf",
+    "note": "2026-12-09: DNS resolution failure for main.icmr.nic.in (two attempts). Not substituted.",
+    "status": "inaccessible"
+   }
+  ],
+  "total": 38
+ },
+ "embedding_configs": [
+  {
+   "dimensions": 384,
+   "key": "sentence-transformers-local:BAAI/bge-small-en-v1.5@5c38ec7c405e:cls:norm:512:qi-cdf0ab26",
+   "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+   "weights_sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad"
+  }
+ ],
+ "functional_requirements": {
+  "by_allocation": {
+   "None": 28,
+   "S0": 38,
+   "S1": 120,
+   "S2": 53,
+   "S3": 35
+  },
+  "total": 274
+ },
+ "imports": [
+  {
+   "dataset": "Source_Register+Status",
+   "file": "EthicLens_Master_Requirements_Baseline_SA-4b.xlsx",
+   "rows": 124,
+   "sha256": "dc28f3846dfddd2900063ef83f381617e53f8830a5de817ac43904b491492f27",
+   "summary": {
+    "current_rows": 124,
+    "history_rows": 415
+   }
+  },
+  {
+   "dataset": "RTM",
+   "file": "EthicLens_Master_Requirements_Baseline_SA-4b.xlsx",
+   "rows": 4051,
+   "sha256": "dc28f3846dfddd2900063ef83f381617e53f8830a5de817ac43904b491492f27",
+   "summary": {
+    "columns": [
+     "Req ID",
+     "Status",
+     "Source document & version",
+     "Clause / table / box / form ref",
+     "Printed page",
+     "PDF page",
+     "Requirement statement (paraphrased from source)",
+     "Source modal verb",
+     "Classification",
+     "Applicability conditions",
+     "Exceptions",
+     "Responsible stakeholder",
+     "Authorising authority",
+     "Required inputs & evidence",
+     "Application module",
+     "Required functionality [PROPOSED]",
+     "Workflow trigger",
+     "Preconditions",
+     "Expected output",
+     "Deadline / validity (source)",
+     "Communication & recipients (source)",
+     "Reminder & escalation [PROPOSED]",
+     "AI assistance opportunity [PROPOSED]",
+     "Deterministic enforcement [PROPOSED]",
+     "Human judgement / authorisation",
+     "Audit & archival",
+     "Verifiable acceptance criterion [PROPOSED]",
+     "Open questions / dependencies",
+     "Planned phase (lookup from Modules)",
+     "Verification mode (D/A/H)",
+     "Related requirement IDs",
+     "Added in",
+     "Normative strength (Batch 3)",
+     "Legal / regulatory authority",
+     "Guideline recommendation?",
+     "Institutional policy dependency",
+     "External dependency (EXT IDs)",
+     "Enforcement level [PROPOSED]",
+     "Human judgement required?",
+     "Communication / reporting obligation",
+     "Classification review (Batch 3)",
+     "AI governance category (4C-2): A = ethical evaluation of research involving AI; B = governance of EthicLens's own AI",
+     "AI applicability (4C-2): research AI / clinical AI / medical-purpose software / institutional decision support / EthicLens platform",
+     "State: extraction",
+     "State: interpretation",
+     "State: expert validation",
+     "State: implementation",
+     "State: testing",
+     "State: activation"
+    ],
+    "source_resolution": {
+     "ambiguous": 47,
+     "explicit_id": 425,
+     "title_rule": 3579
+    }
+   }
+  },
+  {
+   "dataset": "Functional_Reqs+FR_Disposition",
+   "file": "EthicLens_Master_Requirements_Baseline_SA-4b.xlsx",
+   "rows": 274,
+   "sha256": "dc28f3846dfddd2900063ef83f381617e53f8830a5de817ac43904b491492f27",
+   "summary": {
+    "allocation_file": "EthicLens_Implementation_Allocation_v1.csv",
+    "allocation_rows": 268
+   }
+  },
+  {
+   "dataset": "Source_Audit_Delta",
+   "file": "Source_Audit_Delta.csv",
+   "rows": 27,
+   "sha256": "cdb33c4e3de17abebfa33b66c8e77c76efcbb41591dfd10b8db3b01b60036560",
+   "summary": {}
+  },
+  {
+   "dataset": "Remaining_Blockers",
+   "file": "Remaining_Blockers.csv",
+   "rows": 24,
+   "sha256": "13db3ac04a10898a253fa91b12750c40c3390c6bb69ebe9234758cb61e8b450e",
+   "summary": {}
+  }
+ ],
+ "per_document": [
+  {
+   "bytes": 64323,
+   "document_key": "FSF-01",
+   "embeddable": 96,
+   "embedded": 96,
+   "extraction": {
+    "guideline_structure_detected": false,
+    "long_provisions_split": 0,
+    "page_text_coverage_ratio": 1.0,
+    "pages_low_quality": [
+     2,
+     3,
+     4,
+     6,
+     7
+    ],
+    "pages_needing_ocr_or_manual_reading": [],
+    "pages_quality": {
+     "low_quality": 5,
+     "ok": 3
+    },
+    "pages_scanned_or_image": [],
+    "pages_total": 8,
+    "pages_vector_outlines_no_text_layer": [],
+    "pages_with_tables": [
+     1,
+     7,
+     8
+    ],
+    "pages_with_text": 8,
+    "pages_without_text": [],
+    "passages": 96,
+    "passages_by_kind": {
+     "heading": 20,
+     "paragraph": 76
+    },
+    "passages_needing_manual_verification": 80,
+    "printed_page_labels": 0,
+    "reference_markers": 0,
+    "reference_markers_unresolved": [],
+    "text_pages_covered_by_passages": 8,
+    "text_pages_not_covered": [],
+    "type": "pdf"
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "8dab92f23a524e67eddec4b960f31b67029eae25d3aa103c8953824ba1f943b5",
+   "title": "Application Form for Initial Review (PDF)"
+  },
+  {
+   "bytes": 400811,
+   "document_key": "FSF-02",
+   "embeddable": 134,
+   "embedded": 134,
+   "extraction": {
+    "external_relationships_not_followed": [],
+    "guideline_structure_detected": false,
+    "page_numbers": "not applicable (DOCX has no fixed pages; locations are paragraph/table/row/cell)",
+    "passages": 134,
+    "passages_by_kind": {
+     "footnote": 6,
+     "form_table_row": 123,
+     "header_footer": 1,
+     "paragraph": 4
+    },
+    "passages_needing_manual_verification": 0,
+    "type": "docx",
+    "units_by_type": {
+     "docx_endnote": 1,
+     "docx_footnote": 7,
+     "docx_header_footer": 1,
+     "docx_paragraph": 17,
+     "docx_table_cell": 406
+    },
+    "units_total": 432,
+    "units_with_text": 216,
+    "units_with_text_covered": 216,
+    "units_with_text_not_covered": [],
+    "warnings": [
+     "269 ActiveX control parts present (not executed, not parsed)",
+     "nested table in table 3 r10 c0: flattened",
+     "nested table in table 3 r11 c1: flattened",
+     "nested table in table 3 r15 c1: flattened",
+     "nested table in table 5 r2 c1: flattened",
+     "nested table in table 5 r5 c1: flattened",
+     "nested table in table 5 r6 c0: flattened",
+     "nested table in table 5 r8 c1: flattened",
+     "nested table in table 5 r8 c1: flattened",
+     "nested table in table 5 r9 c1: flattened",
+     "nested table in table 5 r15 c1: flattened",
+     "nested table in table 5 r26 c1: flattened",
+     "nested table in table 5 r27 c1: flattened",
+     "nested table in table 5 r30 c1: flattened",
+     "nested table in table 5 r32 c1: flattened",
+     "nested table in table 6 r1 c1: flattened"
+    ]
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "fa1132e2aa73dfae4aa1cac97ef769b4fdcf6251baa3fe1a83d316e3a61986f7",
+   "title": "Application Form for Initial Review (DOCX)"
+  },
+  {
+   "bytes": 27470,
+   "document_key": "FSF-03",
+   "embeddable": 9,
+   "embedded": 9,
+   "extraction": {
+    "guideline_structure_detected": false,
+    "long_provisions_split": 0,
+    "page_text_coverage_ratio": 1.0,
+    "pages_low_quality": [],
+    "pages_needing_ocr_or_manual_reading": [],
+    "pages_quality": {
+     "ok": 1
+    },
+    "pages_scanned_or_image": [],
+    "pages_total": 1,
+    "pages_vector_outlines_no_text_layer": [],
+    "pages_with_tables": [],
+    "pages_with_text": 1,
+    "pages_without_text": [],
+    "passages": 9,
+    "passages_by_kind": {
+     "paragraph": 9
+    },
+    "passages_needing_manual_verification": 0,
+    "printed_page_labels": 0,
+    "reference_markers": 0,
+    "reference_markers_unresolved": [],
+    "text_pages_covered_by_passages": 1,
+    "text_pages_not_covered": [],
+    "type": "pdf"
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "92e7a822f80207665e231d7576d315d2b2fc5bf8c1d88d4cff1a347c075d886f",
+   "title": "Annexure 1 \u2014 Expedited Review (PDF)"
+  },
+  {
+   "bytes": 57069,
+   "document_key": "FSF-04",
+   "embeddable": 17,
+   "embedded": 17,
+   "extraction": {
+    "external_relationships_not_followed": [],
+    "guideline_structure_detected": false,
+    "page_numbers": "not applicable (DOCX has no fixed pages; locations are paragraph/table/row/cell)",
+    "passages": 17,
+    "passages_by_kind": {
+     "form_table_row": 14,
+     "header_footer": 1,
+     "paragraph": 2
+    },
+    "passages_needing_manual_verification": 0,
+    "type": "docx",
+    "units_by_type": {
+     "docx_endnote": 1,
+     "docx_footnote": 1,
+     "docx_header_footer": 1,
+     "docx_paragraph": 9,
+     "docx_table_cell": 24
+    },
+    "units_total": 36,
+    "units_with_text": 21,
+    "units_with_text_covered": 21,
+    "units_with_text_not_covered": [],
+    "warnings": [
+     "13 ActiveX control parts present (not executed, not parsed)"
+    ]
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "1778f135d3420c9e1103ccb0cd80928116c69859df2f1b22a0818d43bf74e545",
+   "title": "Annexure 1 \u2014 Expedited Review (DOCX)"
+  },
+  {
+   "bytes": 26716,
+   "document_key": "FSF-05",
+   "embeddable": 8,
+   "embedded": 8,
+   "extraction": {
+    "guideline_structure_detected": false,
+    "long_provisions_split": 0,
+    "page_text_coverage_ratio": 1.0,
+    "pages_low_quality": [
+     1
+    ],
+    "pages_needing_ocr_or_manual_reading": [],
+    "pages_quality": {
+     "low_quality": 1
+    },
+    "pages_scanned_or_image": [],
+    "pages_total": 1,
+    "pages_vector_outlines_no_text_layer": [],
+    "pages_with_tables": [],
+    "pages_with_text": 1,
+    "pages_without_text": [],
+    "passages": 8,
+    "passages_by_kind": {
+     "paragraph": 8
+    },
+    "passages_needing_manual_verification": 8,
+    "printed_page_labels": 0,
+    "reference_markers": 0,
+    "reference_markers_unresolved": [],
+    "text_pages_covered_by_passages": 1,
+    "text_pages_not_covered": [],
+    "type": "pdf"
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "84654383ad8b92025bd449fd8b9782db3934da237f538c8c35f59fa83865e515",
+   "title": "Annexure 2 \u2014 Exemption from Review (PDF)"
+  },
+  {
+   "bytes": 51506,
+   "document_key": "FSF-06",
+   "embeddable": 13,
+   "embedded": 13,
+   "extraction": {
+    "external_relationships_not_followed": [],
+    "guideline_structure_detected": false,
+    "page_numbers": "not applicable (DOCX has no fixed pages; locations are paragraph/table/row/cell)",
+    "passages": 13,
+    "passages_by_kind": {
+     "form_table_row": 10,
+     "header_footer": 1,
+     "paragraph": 2
+    },
+    "passages_needing_manual_verification": 0,
+    "type": "docx",
+    "units_by_type": {
+     "docx_endnote": 1,
+     "docx_footnote": 1,
+     "docx_header_footer": 1,
+     "docx_paragraph": 7,
+     "docx_table_cell": 25
+    },
+    "units_total": 35,
+    "units_with_text": 16,
+    "units_with_text_covered": 16,
+    "units_with_text_not_covered": [],
+    "warnings": [
+     "7 ActiveX control parts present (not executed, not parsed)"
+    ]
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "0190a12d668be5907a887f911b634037228b4a5b4636216bbad4aab2ed1ce850",
+   "title": "Annexure 2 \u2014 Exemption from Review (DOCX)"
+  },
+  {
+   "bytes": 215683,
+   "document_key": "FSF-07",
+   "embeddable": 3,
+   "embedded": 3,
+   "extraction": {
+    "guideline_structure_detected": false,
+    "long_provisions_split": 0,
+    "page_text_coverage_ratio": 1.0,
+    "pages_low_quality": [],
+    "pages_needing_ocr_or_manual_reading": [],
+    "pages_quality": {
+     "ok": 3
+    },
+    "pages_scanned_or_image": [],
+    "pages_total": 3,
+    "pages_vector_outlines_no_text_layer": [],
+    "pages_with_tables": [
+     1
+    ],
+    "pages_with_text": 3,
+    "pages_without_text": [],
+    "passages": 3,
+    "passages_by_kind": {
+     "paragraph": 3
+    },
+    "passages_needing_manual_verification": 2,
+    "printed_page_labels": 0,
+    "reference_markers": 0,
+    "reference_markers_unresolved": [],
+    "text_pages_covered_by_passages": 3,
+    "text_pages_not_covered": [],
+    "type": "pdf"
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "c5f591fc45bec91a4caea1c47ca4d26c934a0f978327130f4bf90e260bf2185e",
+   "title": "Annexure 3 \u2014 Continuing Review / Annual Report (PDF)"
+  },
+  {
+   "bytes": 99067,
+   "document_key": "FSF-08",
+   "embeddable": 24,
+   "embedded": 24,
+   "extraction": {
+    "external_relationships_not_followed": [],
+    "guideline_structure_detected": false,
+    "page_numbers": "not applicable (DOCX has no fixed pages; locations are paragraph/table/row/cell)",
+    "passages": 24,
+    "passages_by_kind": {
+     "form_table_row": 21,
+     "header_footer": 1,
+     "paragraph": 2
+    },
+    "passages_needing_manual_verification": 0,
+    "type": "docx",
+    "units_by_type": {
+     "docx_header_footer": 1,
+     "docx_paragraph": 9,
+     "docx_table_cell": 43
+    },
+    "units_total": 53,
+    "units_with_text": 29,
+    "units_with_text_covered": 29,
+    "units_with_text_not_covered": [],
+    "warnings": [
+     "99 ActiveX control parts present (not executed, not parsed)"
+    ]
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "f03a07b33183b50964a1cbeaae43f9b84d11da4091111af0af84011fccf46d16",
+   "title": "Annexure 3 \u2014 Continuing Review / Annual Report (DOCX)"
+  },
+  {
+   "bytes": 23569,
+   "document_key": "FSF-09",
+   "embeddable": 5,
+   "embedded": 5,
+   "extraction": {
+    "guideline_structure_detected": false,
+    "long_provisions_split": 0,
+    "page_text_coverage_ratio": 1.0,
+    "pages_low_quality": [
+     1
+    ],
+    "pages_needing_ocr_or_manual_reading": [],
+    "pages_quality": {
+     "low_quality": 1
+    },
+    "pages_scanned_or_image": [],
+    "pages_total": 1,
+    "pages_vector_outlines_no_text_layer": [],
+    "pages_with_tables": [
+     1
+    ],
+    "pages_with_text": 1,
+    "pages_without_text": [],
+    "passages": 5,
+    "passages_by_kind": {
+     "paragraph": 5
+    },
+    "passages_needing_manual_verification": 5,
+    "printed_page_labels": 0,
+    "reference_markers": 0,
+    "reference_markers_unresolved": [],
+    "text_pages_covered_by_passages": 1,
+    "text_pages_not_covered": [],
+    "type": "pdf"
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "81217badd2b884f7813268bf6b4fb617fa637a2e37847158ecc28012ae778443",
+   "title": "Annexure 4 \u2014 Amendments (PDF)"
+  },
+  {
+   "bytes": 51560,
+   "document_key": "FSF-10",
+   "embeddable": 12,
+   "embedded": 12,
+   "extraction": {
+    "external_relationships_not_followed": [],
+    "guideline_structure_detected": false,
+    "page_numbers": "not applicable (DOCX has no fixed pages; locations are paragraph/table/row/cell)",
+    "passages": 12,
+    "passages_by_kind": {
+     "form_table_row": 10,
+     "header_footer": 1,
+     "paragraph": 1
+    },
+    "passages_needing_manual_verification": 0,
+    "type": "docx",
+    "units_by_type": {
+     "docx_endnote": 1,
+     "docx_footnote": 1,
+     "docx_header_footer": 1,
+     "docx_paragraph": 3,
+     "docx_table_cell": 17
+    },
+    "units_total": 23,
+    "units_with_text": 18,
+    "units_with_text_covered": 18,
+    "units_with_text_not_covered": [],
+    "warnings": [
+     "8 ActiveX control parts present (not executed, not parsed)",
+     "nested table in table 2 r1 c1: flattened"
+    ]
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "55980148ece75a1f86fb32668caafdf06c3cf0354c0593c3e417d1e82732bd6e",
+   "title": "Annexure 4 \u2014 Amendments (DOCX)"
+  },
+  {
+   "bytes": 23512,
+   "document_key": "FSF-11",
+   "embeddable": 9,
+   "embedded": 9,
+   "extraction": {
+    "guideline_structure_detected": false,
+    "long_provisions_split": 0,
+    "page_text_coverage_ratio": 1.0,
+    "pages_low_quality": [
+     1
+    ],
+    "pages_needing_ocr_or_manual_reading": [],
+    "pages_quality": {
+     "low_quality": 1
+    },
+    "pages_scanned_or_image": [],
+    "pages_total": 1,
+    "pages_vector_outlines_no_text_layer": [],
+    "pages_with_tables": [],
+    "pages_with_text": 1,
+    "pages_without_text": [],
+    "passages": 9,
+    "passages_by_kind": {
+     "paragraph": 9
+    },
+    "passages_needing_manual_verification": 9,
+    "printed_page_labels": 0,
+    "reference_markers": 0,
+    "reference_markers_unresolved": [],
+    "text_pages_covered_by_passages": 1,
+    "text_pages_not_covered": [],
+    "type": "pdf"
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "35216c37377efa623abf1d881b3bc43b9549cb3ba383b9a29b97c3b5ba169dd3",
+   "title": "Annexure 5 \u2014 Protocol Violation/Deviation (by case) (PDF)"
+  },
+  {
+   "bytes": 61032,
+   "document_key": "FSF-12",
+   "embeddable": 18,
+   "embedded": 18,
+   "extraction": {
+    "external_relationships_not_followed": [],
+    "guideline_structure_detected": false,
+    "page_numbers": "not applicable (DOCX has no fixed pages; locations are paragraph/table/row/cell)",
+    "passages": 18,
+    "passages_by_kind": {
+     "form_table_row": 16,
+     "header_footer": 1,
+     "paragraph": 1
+    },
+    "passages_needing_manual_verification": 0,
+    "type": "docx",
+    "units_by_type": {
+     "docx_endnote": 1,
+     "docx_footnote": 1,
+     "docx_header_footer": 1,
+     "docx_paragraph": 5,
+     "docx_table_cell": 45
+    },
+    "units_total": 53,
+    "units_with_text": 32,
+    "units_with_text_covered": 32,
+    "units_with_text_not_covered": [],
+    "warnings": [
+     "16 ActiveX control parts present (not executed, not parsed)"
+    ]
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "1cd974263b1c94e6078ddc2d47c88a10ce78f338d6e4165b650a7eb84e614ad3",
+   "title": "Annexure 5 \u2014 Protocol Violation/Deviation (by case) (DOCX)"
+  },
+  {
+   "bytes": 29634,
+   "document_key": "FSF-13",
+   "embeddable": 21,
+   "embedded": 21,
+   "extraction": {
+    "guideline_structure_detected": false,
+    "long_provisions_split": 0,
+    "page_text_coverage_ratio": 1.0,
+    "pages_low_quality": [
+     1,
+     2
+    ],
+    "pages_needing_ocr_or_manual_reading": [],
+    "pages_quality": {
+     "low_quality": 2
+    },
+    "pages_scanned_or_image": [],
+    "pages_total": 2,
+    "pages_vector_outlines_no_text_layer": [],
+    "pages_with_tables": [],
+    "pages_with_text": 2,
+    "pages_without_text": [],
+    "passages": 21,
+    "passages_by_kind": {
+     "paragraph": 21
+    },
+    "passages_needing_manual_verification": 21,
+    "printed_page_labels": 0,
+    "reference_markers": 0,
+    "reference_markers_unresolved": [],
+    "text_pages_covered_by_passages": 2,
+    "text_pages_not_covered": [],
+    "type": "pdf"
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "10127e3c692b06ee54165a23e56fd92fbeb664e369129b2a39cf4ef9e8add5c2",
+   "title": "Annexure 6 \u2014 SAE Reporting (Biomedical Health Research) (PDF)"
+  },
+  {
+   "bytes": 58294,
+   "document_key": "FSF-14",
+   "embeddable": 19,
+   "embedded": 19,
+   "extraction": {
+    "external_relationships_not_followed": [],
+    "guideline_structure_detected": false,
+    "page_numbers": "not applicable (DOCX has no fixed pages; locations are paragraph/table/row/cell)",
+    "passages": 19,
+    "passages_by_kind": {
+     "form_table_row": 17,
+     "header_footer": 1,
+     "paragraph": 1
+    },
+    "passages_needing_manual_verification": 0,
+    "type": "docx",
+    "units_by_type": {
+     "docx_endnote": 1,
+     "docx_footnote": 1,
+     "docx_header_footer": 1,
+     "docx_paragraph": 3,
+     "docx_table_cell": 40
+    },
+    "units_total": 46,
+    "units_with_text": 26,
+    "units_with_text_covered": 26,
+    "units_with_text_not_covered": [],
+    "warnings": [
+     "26 ActiveX control parts present (not executed, not parsed)",
+     "nested table in table 2 r10 c1: flattened",
+     "nested table in table 2 r13 c1: flattened"
+    ]
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "1767a1fea2e91d8093a791140de613aef534aaff2c3276978e003cb7987ccda4",
+   "title": "Annexure 6 \u2014 SAE Reporting (Biomedical Health Research) (DOCX)"
+  },
+  {
+   "bytes": 25370,
+   "document_key": "FSF-15",
+   "embeddable": 20,
+   "embedded": 20,
+   "extraction": {
+    "guideline_structure_detected": false,
+    "long_provisions_split": 0,
+    "page_text_coverage_ratio": 1.0,
+    "pages_low_quality": [
+     1,
+     2
+    ],
+    "pages_needing_ocr_or_manual_reading": [],
+    "pages_quality": {
+     "low_quality": 2
+    },
+    "pages_scanned_or_image": [],
+    "pages_total": 2,
+    "pages_vector_outlines_no_text_layer": [],
+    "pages_with_tables": [],
+    "pages_with_text": 2,
+    "pages_without_text": [],
+    "passages": 20,
+    "passages_by_kind": {
+     "paragraph": 20
+    },
+    "passages_needing_manual_verification": 20,
+    "printed_page_labels": 0,
+    "reference_markers": 0,
+    "reference_markers_unresolved": [],
+    "text_pages_covered_by_passages": 2,
+    "text_pages_not_covered": [],
+    "type": "pdf"
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "24a6fb04f6fc5af4a4fe54803bde4802d1c27f7606b27a340765465bb81de079",
+   "title": "Annexure 7 \u2014 Premature Termination/Suspension/Discontinuation (PDF)"
+  },
+  {
+   "bytes": 60307,
+   "document_key": "FSF-16",
+   "embeddable": 20,
+   "embedded": 20,
+   "extraction": {
+    "external_relationships_not_followed": [],
+    "guideline_structure_detected": false,
+    "page_numbers": "not applicable (DOCX has no fixed pages; locations are paragraph/table/row/cell)",
+    "passages": 20,
+    "passages_by_kind": {
+     "form_table_row": 18,
+     "header_footer": 1,
+     "paragraph": 1
+    },
+    "passages_needing_manual_verification": 0,
+    "type": "docx",
+    "units_by_type": {
+     "docx_endnote": 1,
+     "docx_footnote": 1,
+     "docx_header_footer": 1,
+     "docx_paragraph": 21,
+     "docx_table_cell": 36
+    },
+    "units_total": 60,
+    "units_with_text": 22,
+    "units_with_text_covered": 22,
+    "units_with_text_not_covered": [],
+    "warnings": [
+     "13 ActiveX control parts present (not executed, not parsed)"
+    ]
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "e1a9017ff6318c6857ce31d6bf66d8b4f0f307f0e1365601181136a4ff181b7a",
+   "title": "Annexure 7 \u2014 Premature Termination/Suspension/Discontinuation (DOCX)"
+  },
+  {
+   "bytes": 30961,
+   "document_key": "FSF-17",
+   "embeddable": 56,
+   "embedded": 56,
+   "extraction": {
+    "guideline_structure_detected": false,
+    "long_provisions_split": 0,
+    "page_text_coverage_ratio": 1.0,
+    "pages_low_quality": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "pages_needing_ocr_or_manual_reading": [],
+    "pages_quality": {
+     "low_quality": 4
+    },
+    "pages_scanned_or_image": [],
+    "pages_total": 4,
+    "pages_vector_outlines_no_text_layer": [],
+    "pages_with_tables": [],
+    "pages_with_text": 4,
+    "pages_without_text": [],
+    "passages": 56,
+    "passages_by_kind": {
+     "paragraph": 56
+    },
+    "passages_needing_manual_verification": 56,
+    "printed_page_labels": 0,
+    "reference_markers": 0,
+    "reference_markers_unresolved": [],
+    "text_pages_covered_by_passages": 4,
+    "text_pages_not_covered": [],
+    "type": "pdf"
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "1b8fa81b3ae5a7992a3ac52f0a0e04c7b12c14cab8435826b6f6aac84699864c",
+   "title": "Annexure 8 \u2014 Clinical Trials (PDF)"
+  },
+  {
+   "bytes": 154449,
+   "document_key": "FSF-18",
+   "embeddable": 27,
+   "embedded": 27,
+   "extraction": {
+    "external_relationships_not_followed": [],
+    "guideline_structure_detected": false,
+    "page_numbers": "not applicable (DOCX has no fixed pages; locations are paragraph/table/row/cell)",
+    "passages": 27,
+    "passages_by_kind": {
+     "form_table_row": 25,
+     "header_footer": 1,
+     "paragraph": 1
+    },
+    "passages_needing_manual_verification": 0,
+    "type": "docx",
+    "units_by_type": {
+     "docx_endnote": 1,
+     "docx_footnote": 1,
+     "docx_header_footer": 1,
+     "docx_paragraph": 7,
+     "docx_table_cell": 49
+    },
+    "units_total": 59,
+    "units_with_text": 46,
+    "units_with_text_covered": 46,
+    "units_with_text_not_covered": [],
+    "warnings": [
+     "90 ActiveX control parts present (not executed, not parsed)",
+     "nested table in table 2 r0 c1: flattened",
+     "nested table in table 2 r1 c1: flattened",
+     "nested table in table 2 r2 c1: flattened",
+     "nested table in table 2 r3 c1: flattened",
+     "nested table in table 2 r5 c1: flattened",
+     "nested table in table 2 r19 c1: flattened"
+    ]
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "bf242b4aa72e0b1a37a58bf10d02ce51aee3d6e30c6b6020b39b3c39c8e15219",
+   "title": "Annexure 8 \u2014 Clinical Trials (DOCX)"
+  },
+  {
+   "bytes": 27699,
+   "document_key": "FSF-19",
+   "embeddable": 27,
+   "embedded": 27,
+   "extraction": {
+    "guideline_structure_detected": false,
+    "long_provisions_split": 0,
+    "page_text_coverage_ratio": 1.0,
+    "pages_low_quality": [
+     1,
+     2
+    ],
+    "pages_needing_ocr_or_manual_reading": [],
+    "pages_quality": {
+     "low_quality": 2
+    },
+    "pages_scanned_or_image": [],
+    "pages_total": 2,
+    "pages_vector_outlines_no_text_layer": [],
+    "pages_with_tables": [],
+    "pages_with_text": 2,
+    "pages_without_text": [],
+    "passages": 27,
+    "passages_by_kind": {
+     "paragraph": 27
+    },
+    "passages_needing_manual_verification": 27,
+    "printed_page_labels": 0,
+    "reference_markers": 0,
+    "reference_markers_unresolved": [],
+    "text_pages_covered_by_passages": 2,
+    "text_pages_not_covered": [],
+    "type": "pdf"
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "00d6f4f33ba82ce08a3c94ff7bfaa2a77517a51309f79f885f9f465cf67746cd",
+   "title": "Annexure 9 \u2014 SAE Reporting (Clinical Trials) (PDF)"
+  },
+  {
+   "bytes": 92072,
+   "document_key": "FSF-20",
+   "embeddable": 29,
+   "embedded": 29,
+   "extraction": {
+    "external_relationships_not_followed": [],
+    "guideline_structure_detected": false,
+    "page_numbers": "not applicable (DOCX has no fixed pages; locations are paragraph/table/row/cell)",
+    "passages": 29,
+    "passages_by_kind": {
+     "form_table_row": 28,
+     "header_footer": 1
+    },
+    "passages_needing_manual_verification": 0,
+    "type": "docx",
+    "units_by_type": {
+     "docx_endnote": 1,
+     "docx_footnote": 1,
+     "docx_header_footer": 1,
+     "docx_paragraph": 23,
+     "docx_table_cell": 66
+    },
+    "units_total": 92,
+    "units_with_text": 56,
+    "units_with_text_covered": 56,
+    "units_with_text_not_covered": [],
+    "warnings": [
+     "39 ActiveX control parts present (not executed, not parsed)",
+     "nested table in table 2 r2 c1: flattened"
+    ]
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "f98a81d906d013ff8c4dab7c54663c31082436bea787df44b870b3c5136034f8",
+   "title": "Annexure 9 \u2014 SAE Reporting (Clinical Trials) (DOCX)"
+  },
+  {
+   "bytes": 23369,
+   "document_key": "FSF-21",
+   "embeddable": 19,
+   "embedded": 19,
+   "extraction": {
+    "guideline_structure_detected": false,
+    "long_provisions_split": 0,
+    "page_text_coverage_ratio": 1.0,
+    "pages_low_quality": [
+     1
+    ],
+    "pages_needing_ocr_or_manual_reading": [],
+    "pages_quality": {
+     "low_quality": 1
+    },
+    "pages_scanned_or_image": [],
+    "pages_total": 1,
+    "pages_vector_outlines_no_text_layer": [],
+    "pages_with_tables": [],
+    "pages_with_text": 1,
+    "pages_without_text": [],
+    "passages": 19,
+    "passages_by_kind": {
+     "paragraph": 19
+    },
+    "passages_needing_manual_verification": 19,
+    "printed_page_labels": 0,
+    "reference_markers": 0,
+    "reference_markers_unresolved": [],
+    "text_pages_covered_by_passages": 1,
+    "text_pages_not_covered": [],
+    "type": "pdf"
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "edd890d8628d3f925c42e30aed14c6d937d5103e4bf1885e108c0dd1a8a94ce1",
+   "title": "Annexure 10 \u2014 Human Genetics Testing Research (PDF)"
+  },
+  {
+   "bytes": 59241,
+   "document_key": "FSF-22",
+   "embeddable": 11,
+   "embedded": 11,
+   "extraction": {
+    "external_relationships_not_followed": [],
+    "guideline_structure_detected": false,
+    "page_numbers": "not applicable (DOCX has no fixed pages; locations are paragraph/table/row/cell)",
+    "passages": 11,
+    "passages_by_kind": {
+     "form_table_row": 9,
+     "header_footer": 1,
+     "paragraph": 1
+    },
+    "passages_needing_manual_verification": 0,
+    "type": "docx",
+    "units_by_type": {
+     "docx_endnote": 1,
+     "docx_footnote": 1,
+     "docx_header_footer": 1,
+     "docx_paragraph": 4,
+     "docx_table_cell": 17
+    },
+    "units_total": 24,
+    "units_with_text": 18,
+    "units_with_text_covered": 18,
+    "units_with_text_not_covered": [],
+    "warnings": [
+     "16 ActiveX control parts present (not executed, not parsed)"
+    ]
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "fb56e455316a7124a7b2c2194f4e20a11fe7dd775bd1caf04794886c21b998d1",
+   "title": "Annexure 10 \u2014 Human Genetics Testing Research (DOCX)"
+  },
+  {
+   "bytes": 25928,
+   "document_key": "FSF-23",
+   "embeddable": 38,
+   "embedded": 38,
+   "extraction": {
+    "guideline_structure_detected": false,
+    "long_provisions_split": 0,
+    "page_text_coverage_ratio": 1.0,
+    "pages_low_quality": [
+     1,
+     2
+    ],
+    "pages_needing_ocr_or_manual_reading": [],
+    "pages_quality": {
+     "low_quality": 2
+    },
+    "pages_scanned_or_image": [],
+    "pages_total": 2,
+    "pages_vector_outlines_no_text_layer": [],
+    "pages_with_tables": [],
+    "pages_with_text": 2,
+    "pages_without_text": [],
+    "passages": 38,
+    "passages_by_kind": {
+     "paragraph": 38
+    },
+    "passages_needing_manual_verification": 38,
+    "printed_page_labels": 0,
+    "reference_markers": 0,
+    "reference_markers_unresolved": [],
+    "text_pages_covered_by_passages": 2,
+    "text_pages_not_covered": [],
+    "type": "pdf"
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "5dc431b09c7305fbc212b609b567031a07174a8cd4afd609ee413aa4df9691cc",
+   "title": "Annexure 11 \u2014 Socio-Behavioural and Public Health Research (PDF)"
+  },
+  {
+   "bytes": 84389,
+   "document_key": "FSF-24",
+   "embeddable": 14,
+   "embedded": 14,
+   "extraction": {
+    "external_relationships_not_followed": [],
+    "guideline_structure_detected": false,
+    "page_numbers": "not applicable (DOCX has no fixed pages; locations are paragraph/table/row/cell)",
+    "passages": 14,
+    "passages_by_kind": {
+     "form_table_row": 12,
+     "header_footer": 1,
+     "paragraph": 1
+    },
+    "passages_needing_manual_verification": 0,
+    "type": "docx",
+    "units_by_type": {
+     "docx_endnote": 1,
+     "docx_footnote": 1,
+     "docx_header_footer": 1,
+     "docx_paragraph": 2,
+     "docx_table_cell": 23
+    },
+    "units_total": 28,
+    "units_with_text": 24,
+    "units_with_text_covered": 24,
+    "units_with_text_not_covered": [],
+    "warnings": [
+     "35 ActiveX control parts present (not executed, not parsed)",
+     "nested table in table 2 r0 c1: flattened",
+     "nested table in table 2 r1 c1: flattened",
+     "nested table in table 2 r7 c1: flattened"
+    ]
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "830742e498542f38ed0ea2a77439718506560530af5c0db1f1e884affb62f924",
+   "title": "Annexure 11 \u2014 Socio-Behavioural and Public Health Research (DOCX)"
+  },
+  {
+   "bytes": 25857,
+   "document_key": "FSF-25",
+   "embeddable": 25,
+   "embedded": 25,
+   "extraction": {
+    "guideline_structure_detected": false,
+    "long_provisions_split": 0,
+    "page_text_coverage_ratio": 1.0,
+    "pages_low_quality": [
+     1,
+     2
+    ],
+    "pages_needing_ocr_or_manual_reading": [],
+    "pages_quality": {
+     "low_quality": 2
+    },
+    "pages_scanned_or_image": [],
+    "pages_total": 2,
+    "pages_vector_outlines_no_text_layer": [],
+    "pages_with_tables": [],
+    "pages_with_text": 2,
+    "pages_without_text": [],
+    "passages": 25,
+    "passages_by_kind": {
+     "paragraph": 25
+    },
+    "passages_needing_manual_verification": 25,
+    "printed_page_labels": 0,
+    "reference_markers": 0,
+    "reference_markers_unresolved": [],
+    "text_pages_covered_by_passages": 2,
+    "text_pages_not_covered": [],
+    "type": "pdf"
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "23a7a1e1ce872582cb587778c311fe6aef4517bbec743f6cd5e9764a4df66f07",
+   "title": "Annexure 12 \u2014 Study Completion / Final Report (PDF)"
+  },
+  {
+   "bytes": 55578,
+   "document_key": "FSF-26",
+   "embeddable": 18,
+   "embedded": 18,
+   "extraction": {
+    "external_relationships_not_followed": [],
+    "guideline_structure_detected": false,
+    "page_numbers": "not applicable (DOCX has no fixed pages; locations are paragraph/table/row/cell)",
+    "passages": 18,
+    "passages_by_kind": {
+     "form_table_row": 16,
+     "header_footer": 1,
+     "paragraph": 1
+    },
+    "passages_needing_manual_verification": 0,
+    "type": "docx",
+    "units_by_type": {
+     "docx_endnote": 1,
+     "docx_footnote": 1,
+     "docx_header_footer": 1,
+     "docx_paragraph": 18,
+     "docx_table_cell": 33
+    },
+    "units_total": 54,
+    "units_with_text": 19,
+    "units_with_text_covered": 19,
+    "units_with_text_not_covered": [],
+    "warnings": [
+     "10 ActiveX control parts present (not executed, not parsed)"
+    ]
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "edf498e91a0702df17f1937edaeb4d5639442f91c43ae6f240b82b46bdf76a58",
+   "title": "Annexure 12 \u2014 Study Completion / Final Report (DOCX)"
+  },
+  {
+   "bytes": 19099,
+   "document_key": "FSF-27",
+   "embeddable": 1,
+   "embedded": 1,
+   "extraction": {
+    "guideline_structure_detected": false,
+    "long_provisions_split": 0,
+    "page_text_coverage_ratio": 1.0,
+    "pages_low_quality": [],
+    "pages_needing_ocr_or_manual_reading": [],
+    "pages_quality": {
+     "ok": 2
+    },
+    "pages_scanned_or_image": [],
+    "pages_total": 2,
+    "pages_vector_outlines_no_text_layer": [],
+    "pages_with_tables": [
+     2
+    ],
+    "pages_with_text": 2,
+    "pages_without_text": [],
+    "passages": 1,
+    "passages_by_kind": {
+     "paragraph": 1
+    },
+    "passages_needing_manual_verification": 1,
+    "printed_page_labels": 0,
+    "reference_markers": 0,
+    "reference_markers_unresolved": [],
+    "text_pages_covered_by_passages": 2,
+    "text_pages_not_covered": [],
+    "type": "pdf"
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "5bc39dcbb0344e22b945af7e140fd5b9a558559659276b68d015d2c6daabc761",
+   "title": "Annexure 13 \u2014 CV for Investigators (PDF)"
+  },
+  {
+   "bytes": 40127,
+   "document_key": "FSF-28",
+   "embeddable": 14,
+   "embedded": 14,
+   "extraction": {
+    "external_relationships_not_followed": [],
+    "guideline_structure_detected": false,
+    "page_numbers": "not applicable (DOCX has no fixed pages; locations are paragraph/table/row/cell)",
+    "passages": 14,
+    "passages_by_kind": {
+     "form_table_row": 12,
+     "header_footer": 1,
+     "paragraph": 1
+    },
+    "passages_needing_manual_verification": 0,
+    "type": "docx",
+    "units_by_type": {
+     "docx_endnote": 1,
+     "docx_footnote": 1,
+     "docx_header_footer": 1,
+     "docx_paragraph": 12,
+     "docx_table_cell": 16
+    },
+    "units_total": 31,
+    "units_with_text": 17,
+    "units_with_text_covered": 17,
+    "units_with_text_not_covered": [],
+    "warnings": []
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "93014021b4e58a61a277c087ddd1cace70cd98387620d153dd31bd1e572ef95a",
+   "title": "Annexure 13 \u2014 CV for Investigators (DOCX)"
+  },
+  {
+   "bytes": 701795,
+   "document_key": "FSF-29",
+   "embeddable": 3,
+   "embedded": 3,
+   "extraction": {
+    "guideline_structure_detected": false,
+    "long_provisions_split": 0,
+    "page_text_coverage_ratio": 1.0,
+    "pages_low_quality": [],
+    "pages_needing_ocr_or_manual_reading": [],
+    "pages_quality": {
+     "ok": 3
+    },
+    "pages_scanned_or_image": [],
+    "pages_total": 3,
+    "pages_vector_outlines_no_text_layer": [],
+    "pages_with_tables": [
+     1,
+     2
+    ],
+    "pages_with_text": 3,
+    "pages_without_text": [],
+    "passages": 3,
+    "passages_by_kind": {
+     "paragraph": 3
+    },
+    "passages_needing_manual_verification": 2,
+    "printed_page_labels": 0,
+    "reference_markers": 0,
+    "reference_markers_unresolved": [],
+    "text_pages_covered_by_passages": 3,
+    "text_pages_not_covered": [],
+    "type": "pdf"
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "9286f2aa7daebc49d051b9e219ca4307ae0aae327fefae8519b4a958a419a473",
+   "title": "Annexure 14 \u2014 Project Extension (PDF)"
+  },
+  {
+   "bytes": 87390,
+   "document_key": "FSF-30",
+   "embeddable": 23,
+   "embedded": 23,
+   "extraction": {
+    "external_relationships_not_followed": [],
+    "guideline_structure_detected": false,
+    "page_numbers": "not applicable (DOCX has no fixed pages; locations are paragraph/table/row/cell)",
+    "passages": 23,
+    "passages_by_kind": {
+     "form_table_row": 21,
+     "header_footer": 1,
+     "paragraph": 1
+    },
+    "passages_needing_manual_verification": 0,
+    "type": "docx",
+    "units_by_type": {
+     "docx_header_footer": 1,
+     "docx_paragraph": 5,
+     "docx_table_cell": 45
+    },
+    "units_total": 51,
+    "units_with_text": 26,
+    "units_with_text_covered": 26,
+    "units_with_text_not_covered": [],
+    "warnings": [
+     "99 ActiveX control parts present (not executed, not parsed)"
+    ]
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "19cadd6ff94cab799329c1ad9a71597c5cd3759630613b65a24c4398590612af",
+   "title": "Annexure 14 \u2014 Project Extension (DOCX)"
+  },
+  {
+   "bytes": 823223,
+   "document_key": "FSF-31",
+   "embeddable": 34,
+   "embedded": 34,
+   "extraction": {
+    "guideline_structure_detected": false,
+    "long_provisions_split": 0,
+    "page_text_coverage_ratio": 1.0,
+    "pages_low_quality": [],
+    "pages_needing_ocr_or_manual_reading": [],
+    "pages_quality": {
+     "ok": 7
+    },
+    "pages_scanned_or_image": [],
+    "pages_total": 7,
+    "pages_vector_outlines_no_text_layer": [],
+    "pages_with_tables": [
+     1
+    ],
+    "pages_with_text": 7,
+    "pages_without_text": [],
+    "passages": 34,
+    "passages_by_kind": {
+     "heading": 15,
+     "paragraph": 19
+    },
+    "passages_needing_manual_verification": 1,
+    "printed_page_labels": 7,
+    "reference_markers": 0,
+    "reference_markers_unresolved": [],
+    "text_pages_covered_by_passages": 7,
+    "text_pages_not_covered": [],
+    "type": "pdf"
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "468ecf0cac9f6c9a816f6a2933c74e6359836ad78682955bd7e0446c853164ab",
+   "title": "Annexure 15 \u2014 Initial Review by the Single Ethics Committee (PDF)"
+  },
+  {
+   "bytes": 58643,
+   "document_key": "FSF-32",
+   "embeddable": 106,
+   "embedded": 106,
+   "extraction": {
+    "external_relationships_not_followed": [],
+    "guideline_structure_detected": false,
+    "page_numbers": "not applicable (DOCX has no fixed pages; locations are paragraph/table/row/cell)",
+    "passages": 106,
+    "passages_by_kind": {
+     "form_table_row": 105,
+     "header_footer": 1
+    },
+    "passages_needing_manual_verification": 0,
+    "type": "docx",
+    "units_by_type": {
+     "docx_header_footer": 1,
+     "docx_paragraph": 2,
+     "docx_table_cell": 176
+    },
+    "units_total": 179,
+    "units_with_text": 111,
+    "units_with_text_covered": 111,
+    "units_with_text_not_covered": [],
+    "warnings": [
+     "nested table in table 1 r1 c0: flattened",
+     "nested table in table 1 r12 c1: flattened",
+     "nested table in table 1 r17 c1: flattened",
+     "nested table in table 1 r26 c1: flattened",
+     "nested table in table 1 r27 c1: flattened",
+     "nested table in table 1 r33 c1: flattened",
+     "nested table in table 1 r40 c1: flattened",
+     "nested table in table 1 r46 c1: flattened",
+     "nested table in table 1 r48 c1: flattened",
+     "nested table in table 1 r57 c1: flattened",
+     "nested table in table 1 r66 c0: flattened",
+     "nested table in table 1 r85 c0: flattened"
+    ]
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": true,
+   "sha256": "758998823df0e0b534a89fbd24e2e1b4af9bc0e1cf0f1113f6df12d322860ac0",
+   "title": "Annexure 15 \u2014 Initial Review by the Single Ethics Committee (DOCX)"
+  },
+  {
+   "bytes": 46257167,
+   "document_key": "SRC-031:operational-guidelines-2026:pdf",
+   "embeddable": 5,
+   "embedded": 5,
+   "extraction": {
+    "guideline_structure_detected": false,
+    "long_provisions_split": 0,
+    "page_text_coverage_ratio": 0.0357,
+    "pages_low_quality": [],
+    "pages_needing_ocr_or_manual_reading": [
+     1,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     11,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     56
+    ],
+    "pages_quality": {
+     "empty": 4,
+     "image_partial": 1,
+     "ok": 2,
+     "scanned_image": 30,
+     "vector_outlines": 19
+    },
+    "pages_scanned_or_image": [
+     1,
+     6,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     22,
+     24,
+     25,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     36,
+     37,
+     38,
+     39,
+     40,
+     42,
+     44,
+     45,
+     46,
+     48,
+     49
+    ],
+    "pages_total": 56,
+    "pages_vector_outlines_no_text_layer": [
+     4,
+     7,
+     8,
+     9,
+     11,
+     21,
+     23,
+     26,
+     34,
+     35,
+     41,
+     43,
+     47,
+     50,
+     51,
+     52,
+     53,
+     54,
+     56
+    ],
+    "pages_with_tables": [
+     43,
+     47
+    ],
+    "pages_with_text": 2,
+    "pages_without_text": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56
+    ],
+    "passages": 5,
+    "passages_by_kind": {
+     "heading": 2,
+     "paragraph": 3
+    },
+    "passages_needing_manual_verification": 0,
+    "printed_page_labels": 0,
+    "reference_markers": 0,
+    "reference_markers_unresolved": [],
+    "text_pages_covered_by_passages": 2,
+    "text_pages_not_covered": [],
+    "type": "pdf"
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": null,
+   "sha256": "227a659cda3579e5f04a952726737a87fb184491d4d2cba6477aae2e01b62925",
+   "title": "ICMR Operational Guidelines for Single Ethics Review of Multicentre Research in India, 2026 (main text)"
+  },
+  {
+   "bytes": 676248,
+   "document_key": "local:ICMR-COMMON-FORMS:bundle:FullPDF",
+   "embeddable": 66,
+   "embedded": 66,
+   "extraction": {
+    "guideline_structure_detected": false,
+    "long_provisions_split": 0,
+    "page_text_coverage_ratio": 1.0,
+    "pages_low_quality": [],
+    "pages_needing_ocr_or_manual_reading": [],
+    "pages_quality": {
+     "ok": 38
+    },
+    "pages_scanned_or_image": [],
+    "pages_total": 38,
+    "pages_vector_outlines_no_text_layer": [],
+    "pages_with_tables": [
+     1,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     15,
+     16,
+     18,
+     20,
+     22,
+     26,
+     29,
+     30,
+     32,
+     34,
+     35,
+     36,
+     37
+    ],
+    "pages_with_text": 38,
+    "pages_without_text": [],
+    "passages": 66,
+    "passages_by_kind": {
+     "heading": 20,
+     "paragraph": 46
+    },
+    "passages_needing_manual_verification": 33,
+    "printed_page_labels": 0,
+    "reference_markers": 0,
+    "reference_markers_unresolved": [],
+    "text_pages_covered_by_passages": 38,
+    "text_pages_not_covered": [],
+    "type": "pdf"
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": null,
+   "sha256": "7cecb84374d14a1753e356e4f5f73ab519cd8ccd68d8690c08c7f2cd98535246",
+   "title": "Common Forms \u2014 all forms bundle (PDF) from portal button FullPDF"
+  },
+  {
+   "bytes": 1216290,
+   "document_key": "local:ICMR-COMMON-FORMS:bundle:FullWORD",
+   "embeddable": 0,
+   "embedded": 0,
+   "extraction": null,
+   "failed_runs": 1,
+   "historical_sha256_match": null,
+   "sha256": "7f311566cf91daa4d3b9e9d3183c32ca9d456d8021ff447ab1e5bd489f3031fc",
+   "title": "Common Forms \u2014 all forms bundle (DOCX) from portal button FullWORD"
+  },
+  {
+   "bytes": 9374953,
+   "document_key": "local:ICMR-NEG-2017:pdf",
+   "embeddable": 912,
+   "embedded": 912,
+   "extraction": {
+    "guideline_structure_detected": true,
+    "long_provisions_split": 12,
+    "page_text_coverage_ratio": 0.9893,
+    "pages_low_quality": [],
+    "pages_needing_ocr_or_manual_reading": [
+     1,
+     11,
+     12,
+     187
+    ],
+    "pages_quality": {
+     "mostly_image": 2,
+     "ok": 183,
+     "scanned_image": 1,
+     "vector_outlines": 1
+    },
+    "pages_scanned_or_image": [
+     1,
+     11,
+     12
+    ],
+    "pages_total": 187,
+    "pages_vector_outlines_no_text_layer": [
+     187
+    ],
+    "pages_with_tables": [
+     21,
+     43,
+     44,
+     45,
+     51,
+     53,
+     54,
+     55,
+     62,
+     74,
+     94,
+     144,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170,
+     171,
+     172,
+     173,
+     174,
+     175
+    ],
+    "pages_with_text": 185,
+    "pages_without_text": [
+     1,
+     187
+    ],
+    "passages": 924,
+    "passages_by_kind": {
+     "box": 56,
+     "heading": 25,
+     "paragraph": 59,
+     "provision": 727,
+     "reference": 38,
+     "table": 19
+    },
+    "passages_needing_manual_verification": 92,
+    "printed_page_labels": 176,
+    "reference_markers": 37,
+    "reference_markers_unresolved": [],
+    "text_pages_covered_by_passages": 185,
+    "text_pages_not_covered": [],
+    "type": "pdf"
+   },
+   "failed_runs": 0,
+   "historical_sha256_match": null,
+   "sha256": "c83ca7330e41e9f6637980aa7a58e0be7e9586a450a816f8df02eadc33f4656d",
+   "title": "ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017"
+  }
+ ],
+ "requirements": {
+  "by_obligation_type": {
+   "current_professional_obligation": 6,
+   "current_statutory_obligation": 30,
+   "future_statutory_obligation": 24,
+   "historical_superseded": 8,
+   "internal_release_control": 1,
+   "proposed_engineering_safeguard": 1,
+   "recommended_guidance": 1,
+   "source_derived_requirement": 3980
+  },
+  "by_record_kind": {
+   "atomic_child": 2386,
+   "parent": 612,
+   "requirement": 1045,
+   "superseded": 8
+  },
+  "by_source_resolution": {
+   "ambiguous": 47,
+   "explicit_id": 425,
+   "title_rule": 3579
+  },
+  "links_by_status": {
+   "clause_located": 1294,
+   "not_located": 280,
+   "page_only": 154,
+   "source_not_ingested": 2323
+  },
+  "state_activation": {
+   "Not activated (no software yet) \u2014 REQUIRED FROM FIRST DEPLOYMENT: current legal obligation, not subject to the DPDP commencement gate; expert confirmation pending": 17,
+   "Not activated (no software yet) \u2014 current statutory obligation for device studies; gate EXT-06 interpretive rules only; never blocks safety workflows": 14,
+   "Not activated (no software yet) \u2014 internal release control; not a regulatory gate": 1,
+   "Not activated (no software yet) \u2014 reviewer prompts only; never blocks EC decisions or safety workflows; gate EXT-53 interpretive rules only": 6,
+   "Not activated (superseded)": 8,
+   "Not activated \u2014 DPDP statutory enforcement gated by commencement (\u224814-05-2027) and GATE-EXT-10; mechanism built and testable now": 17,
+   "Not activated \u2014 DPDP statutory enforcement gated by commencement (\u224814-05-2027) and GATE-EXT-10; mechanism built and testable now; underlying engineering control(s) DSEC-01, DSEC-02, DSEC-03, DSEC-08 REQUIRED FROM FIRST DEPLOYMENT (not gated)": 1,
+   "Not activated \u2014 DPDP statutory enforcement gated by commencement (\u224814-05-2027) and GATE-EXT-10; mechanism built and testable now; underlying engineering control(s) DSEC-03, DSEC-11 REQUIRED FROM FIRST DEPLOYMENT (not gated)": 1,
+   "Not activated \u2014 DPDP statutory enforcement gated by commencement (\u224814-05-2027) and GATE-EXT-10; mechanism built and testable now; underlying engineering control(s) DSEC-04 REQUIRED FROM FIRST DEPLOYMENT (not gated)": 2,
+   "Not activated \u2014 DPDP statutory enforcement gated by commencement (\u224814-05-2027) and GATE-EXT-10; mechanism built and testable now; underlying engineering control(s) DSEC-05 REQUIRED FROM FIRST DEPLOYMENT (not gated)": 2,
+   "Not activated \u2014 DPDP statutory enforcement gated by commencement (\u224814-05-2027) and GATE-EXT-10; mechanism built and testable now; underlying engineering control(s) DSEC-05, DSEC-13 REQUIRED FROM FIRST DEPLOYMENT (not gated)": 1,
+   "Not activated \u2014 DPDP statutory enforcement gated by commencement (\u224814-05-2027) and GATE-EXT-10; mechanism built and testable now; underlying engineering control(s) DSEC-06, DSEC-13 REQUIRED FROM FIRST DEPLOYMENT (not gated)": 1,
+   "Not activated \u2014 awaiting expert validation": 1634,
+   "Not activated \u2014 gate closed (EXT-01)": 411,
+   "Not activated \u2014 gate closed (EXT-01, EXT-02)": 7,
+   "Not activated \u2014 gate closed (EXT-01, EXT-02, EXT-03, EXT-04, EXT-05)": 1,
+   "Not activated \u2014 gate closed (EXT-01, EXT-02, EXT-16)": 1,
+   "Not activated \u2014 gate closed (EXT-01, EXT-02, EXT-18)": 1,
+   "Not activated \u2014 gate closed (EXT-01, EXT-02, EXT-18, EXT-25)": 1,
+   "Not activated \u2014 gate closed (EXT-01, EXT-03)": 4,
+   "Not activated \u2014 gate closed (EXT-01, EXT-08)": 18,
+   "Not activated \u2014 gate closed (EXT-01, EXT-10)": 5,
+   "Not activated \u2014 gate closed (EXT-01, EXT-16)": 3,
+   "Not activated \u2014 gate closed (EXT-01, EXT-19)": 7,
+   "Not activated \u2014 gate closed (EXT-01, EXT-21)": 7,
+   "Not activated \u2014 gate closed (EXT-01, EXT-22)": 17,
+   "Not activated \u2014 gate closed (EXT-01, EXT-22, EXT-34)": 1,
+   "Not activated \u2014 gate closed (EXT-01, EXT-22, EXT-49)": 1,
+   "Not activated \u2014 gate closed (EXT-01, EXT-27)": 6,
+   "Not activated \u2014 gate closed (EXT-01, EXT-40)": 1,
+   "Not activated \u2014 gate closed (EXT-01, EXT-50)": 2,
+   "Not activated \u2014 gate closed (EXT-02)": 4,
+   "Not activated \u2014 gate closed (EXT-02, EXT-15)": 2,
+   "Not activated \u2014 gate closed (EXT-02, EXT-18, EXT-25)": 4,
+   "Not activated \u2014 gate closed (EXT-03)": 217,
+   "Not activated \u2014 gate closed (EXT-03, EXT-06)": 5,
+   "Not activated \u2014 gate closed (EXT-05, EXT-12, EXT-13)": 6,
+   "Not activated \u2014 gate closed (EXT-06)": 8,
+   "Not activated \u2014 gate closed (EXT-07)": 14,
+   "Not activated \u2014 gate closed (EXT-07, EXT-08)": 4,
+   "Not activated \u2014 gate closed (EXT-07, EXT-27, EXT-28, EXT-29)": 6,
+   "Not activated \u2014 gate closed (EXT-08)": 254,
+   "Not activated \u2014 gate closed (EXT-08, EXT-20)": 1,
+   "Not activated \u2014 gate closed (EXT-08, EXT-22)": 4,
+   "Not activated \u2014 gate closed (EXT-10)": 11,
+   "Not activated \u2014 gate closed (EXT-11)": 79,
+   "Not activated \u2014 gate closed (EXT-12)": 34,
+   "Not activated \u2014 gate closed (EXT-13)": 20,
+   "Not activated \u2014 gate closed (EXT-13, EXT-21, EXT-30)": 1,
+   "Not activated \u2014 gate closed (EXT-14)": 2,
+   "Not activated \u2014 gate closed (EXT-15)": 6,
+   "Not activated \u2014 gate closed (EXT-15, EXT-16)": 1,
+   "Not activated \u2014 gate closed (EXT-16)": 36,
+   "Not activated \u2014 gate closed (EXT-16, EXT-20)": 1,
+   "Not activated \u2014 gate closed (EXT-17)": 55,
+   "Not activated \u2014 gate closed (EXT-18)": 7,
+   "Not activated \u2014 gate closed (EXT-19)": 170,
+   "Not activated \u2014 gate closed (EXT-19, EXT-21)": 6,
+   "Not activated \u2014 gate closed (EXT-19, EXT-43)": 1,
+   "Not activated \u2014 gate closed (EXT-20)": 11,
+   "Not activated \u2014 gate closed (EXT-20, EXT-22)": 6,
+   "Not activated \u2014 gate closed (EXT-21)": 13,
+   "Not activated \u2014 gate closed (EXT-21, EXT-40)": 2,
+   "Not activated \u2014 gate closed (EXT-22)": 340,
+   "Not activated \u2014 gate closed (EXT-22, EXT-34)": 9,
+   "Not activated \u2014 gate closed (EXT-22, EXT-40)": 10,
+   "Not activated \u2014 gate closed (EXT-22, EXT-41)": 4,
+   "Not activated \u2014 gate closed (EXT-22, EXT-42)": 1,
+   "Not activated \u2014 gate closed (EXT-22, EXT-43)": 7,
+   "Not activated \u2014 gate closed (EXT-22, EXT-44)": 5,
+   "Not activated \u2014 gate closed (EXT-22, EXT-48)": 22,
+   "Not activated \u2014 gate closed (EXT-22, EXT-49)": 21,
+   "Not activated \u2014 gate closed (EXT-23)": 5,
+   "Not activated \u2014 gate closed (EXT-24)": 5,
+   "Not activated \u2014 gate closed (EXT-26)": 4,
+   "Not activated \u2014 gate closed (EXT-30)": 18,
+   "Not activated \u2014 gate closed (EXT-32)": 30,
+   "Not activated \u2014 gate closed (EXT-33)": 22,
+   "Not activated \u2014 gate closed (EXT-40)": 143,
+   "Not activated \u2014 gate closed (EXT-48)": 12,
+   "Not activated \u2014 gate closed (EXT-50)": 10,
+   "Not activated \u2014 knowledge base display only": 193
+  },
+  "total": 4051
+ },
+ "sources": {
+  "activation_status": {
+   "not_authorised": 126
+  },
+  "baseline_status": {
+   "(not in Source_Status_Current)": 5,
+   "Accessed \u2014 extraction pending": 8,
+   "Draft / non-operative (recorded only)": 7,
+   "Duplicate record": 1,
+   "Extracted \u2014 applicability unresolved": 3,
+   "Extracted \u2014 interpretation awaiting expert review": 69,
+   "Historical / superseded (recorded only)": 5,
+   "Inaccessible": 4,
+   "Not accessed": 21,
+   "Partially extracted": 3
+  },
+  "by_origin": {
+   "acquired_local": 1,
+   "core_local": 1,
+   "source_register": 124
+  },
+  "status_events_by_origin": {
+   "baseline:Source_Status_Current": 124,
+   "baseline:Source_Status_History": 415,
+   "delta:Source_Audit_Delta (proposed, NOT applied)": 5,
+   "ingestion:F3": 35
+  },
+  "total": 126
+ },
+ "versions": {
+  "by_lifecycle": {
+   "current": 36
+  },
+  "historical_checksum_match": {
+   "None": 4,
+   "True": 32
+  },
+  "total": 36
+ }
+}

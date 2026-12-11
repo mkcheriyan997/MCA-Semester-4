@@ -1,0 +1,77 @@
+# F3 dev knowledge-base rebuild (2026-12-11): alembic downgrade 0005 -> upgrade head -> kb-bootstrap -> kb-worker -> kb-link
+# kb-worker measured with /usr/bin/time -v (worker process + rlimited extraction children; real model, CPU)
+	User time (seconds): 235.35
+	System time (seconds): 13.60
+	Percent of CPU this job got: 252%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:38.58
+	Maximum resident set size (kbytes): 2020116
+
+## job outcomes
+{('extract_index', 'succeeded'): 35, ('extract_index', 'failed'): 1, ('embed', 'succeeded'): 35}
+failed: [{'job_id': '8a94647a-ca35-4781-bbd0-1b09673a5406', 'kind': 'extract_index', 'status': 'failed', 'error': 'too_many_members'}]
+
+## kb-bootstrap
+{
+ "registry": {
+  "imported": true,
+  "sources": 124,
+  "history_events": 415,
+  "nonstandard_status": [
+   [
+    "SRC-112",
+    "Accessed \u2014 not extracted"
+   ],
+   [
+    "SRC-117",
+    "Accessed \u2014 not extracted"
+   ],
+   [
+    "SRC-126",
+    "Accessed \u2014 not extracted"
+   ]
+  ]
+ },
+ "documents": {
+  "versions_created": 36,
+  "documents": 36,
+  "not_acquired": [
+   "main.icmr.nic.in Common_Forms.pdf (DNS failure)"
+  ]
+ },
+ "requirements": {
+  "rtm_rows": 4051,
+  "source_resolution": {
+   "title_rule": 3579,
+   "ambiguous": 47,
+   "explicit_id": 425
+  },
+  "functional_requirements": 274,
+  "deltas": 27,
+  "delta_reconciliation": {
+   "new_provisional": 22,
+   "source_update_proposed": 5,
+   "already_in_baseline": 0,
+   "allocation_matched": 22
+  },
+  "blockers": 24,
+  "imported": {
+   "rtm": true,
+   "functional": true,
+   "delta": true,
+   "blockers": true
+  }
+ },
+ "jobs_queued": 36
+}
+
+## kb-link
+{
+ "created": 4051,
+ "by_status": {
+  "clause_located": 1294,
+  "not_located": 280,
+  "page_only": 154,
+  "source_not_ingested": 2323
+ },
+ "linker_version": "req-link-1"
+}
