@@ -17,6 +17,13 @@ Ollama via a provider-independent AI interface, Mailpit for dev mail.
 - New migration: `cd backend && .venv/bin/alembic revision -m "..."` (runs as the owner role)
 - First platform admin (explicit, passwordless invite via Mailpit): `cd backend && .venv/bin/python -m app.cli bootstrap-admin --email ... --name ...`
 - Synthetic demo data (dev only): `cd backend && .venv/bin/python -m app.cli seed-demo` → `.run/demo-credentials.txt`
+- Knowledge base (F3, owner role, run from `backend/`):
+  - `.venv/bin/python -m app.cli kb-bootstrap`: import the SA-4b registry and RTM, and register the core documents.
+  - `kb-worker [--once]`: run the extract and embed jobs.
+  - `kb-link`: link requirements to passages.
+  - `kb-report --out <file>`: write the coverage report.
+  - `grant-platform-role --email ... --role platform_knowledge_steward`: CLI only; the API refuses platform roles.
+- Retrieval benchmark (development fixture): `cd backend && .venv/bin/python ../benchmarks/retrieval/evaluate.py --out <file>`
 
 ## Ports (all 127.0.0.1)
 frontend 5173 · backend 8000 · postgres 55432 · mailpit SMTP 1025 / UI 8025 · backend container (optional) 8001 · Ollama 11434 (host service, not ours)
@@ -25,7 +32,11 @@ frontend 5173 · backend 8000 · postgres 55432 · mailpit SMTP 1025 / UI 8025 �
 - **LabOps is off-limits**: never modify/restart/remove its services, containers (labops-*), networks (app_default), volumes, DB, nginx, or ports 80/443/5000/6080/5433/6380. No global Docker cleanup (`prune`, `down -v` on other projects).
 - Ollama stays on 127.0.0.1; do not change its config, stop it to test failures, or download models. Simulate AI failure with mocks / an adapter on an unused port.
 - Synthetic data only. No real patient records or confidential proposals. Never log prompts, secrets or document content.
-- Zero spend: no paid APIs, no AWS resources, no remote push without explicit user authorisation.
+- Data outside Git:
+  - `.data/` (gitignored) holds the KB originals store (`.data/kb/`) and the verified embedding model (`.data/models/`). Never commit or download into it without authorisation; the only authorised model is BAAI/bge-small-en-v1.5 @ 5c38ec7c.
+  - Acquired official sources live read-only in `~/EthicLens-Sources` (outside Git).
+  - No OCR without authorisation.
+- Zero spend: no paid APIs, no AWS resources, no remote push without explicit user authorisation (remote `origin` = github.com/mkcheriyan997/MCA-Semester-4, added 2026-12-11 on user instruction).
 - References live in `~/EthicLens-References` (read-only, outside Git). Read only what a task needs. Do not invent requirement IDs, remap S0–S3 allocations, or activate rules without qualified review.
 - AI is advisory; no autonomous approval; no claims of regulatory compliance or production readiness.
 - Scope: work only on the current checkpoint (F0–F9 sequence in `docs/internal/CHECKPOINTS.md`). Do not start the next checkpoint without user instruction.
